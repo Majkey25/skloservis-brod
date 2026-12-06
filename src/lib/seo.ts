@@ -20,22 +20,17 @@ function elements(html: string): ElementNode[] {
 
 /** One attribute value of an HTML tag, double, single or unquoted. */
 function attribute(tag: string, name: string): string | undefined {
-  const match = new RegExp(
-    String.raw`\s${name}\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))`,
-    'i',
-  ).exec(tag);
-  return match ? (match[1] ?? match[2] ?? match[3]) : undefined;
+  for (const [, key, quoted, single, bare] of tag.matchAll(
+    /\s+([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+)))?/g,
+  )) {
+    if (key.toLowerCase() === name) return quoted ?? single ?? bare;
+  }
+  return undefined;
 }
 
-/** True when any robots meta tag carries noindex or none, in any order, case or quoting. */
-function blocksIndexing(html: string): boolean {
-  return [...html.matchAll(/<meta\b[^>]*>/gi)].some(
-    ([tag]) =>
-      attribute(tag, 'name')?.trim().toLowerCase() === 'robots' &&
-      (attribute(tag, 'content') ?? '')
-        .split(',')
-        .some((token) => ['noindex', 'none'].includes(token.trim().toLowerCase())),
-  );
+/** Recognize indexing blocks in a comma-separated directive list. */
+export function hasNoindexDirective(value: string): boolean {
+  return value.split(',').some((token) => /^(?:noindex|none)$/i.test(token.trim()));
 }
 
 /** Problems that must stop an artifact from being published as the selected target. */
@@ -95,7 +90,16 @@ export function artifactProblems(
         }
       }
     }
-    const noindex = blocksIndexing(html);
+    const metaTag = /<meta(?:[^"'<>]|"[^"]*"|'[^']*')*>/iy;
+    const meta = tags.flatMap(({ name, loc: [{ start }] }) => {
+      if (name.toLowerCase() !== 'meta') return [];
+      metaTag.lastIndex = start;
+      return metaTag.exec(html)?.[0] ?? [];
+    });
+    const blockedCrawlers = meta
+      .filter((tag) => hasNoindexDirective(attribute(tag, 'content') ?? ''))
+      .map((tag) => attribute(tag, 'name')?.trim().toLowerCase());
+    const noindex = blockedCrawlers.includes('robots');
     const canonicalTags = tags.filter(
       ({ name, attributes }) => name === 'link' && attributes.rel === 'canonical',
     );
@@ -103,11 +107,14 @@ export function artifactProblems(
     const alternates = tags.filter(
       ({ name, attributes }) => name === 'link' && 'hreflang' in attributes,
     );
-    if (
-      path === 'home/index.html' &&
-      !html.includes(`<meta http-equiv="refresh" content="0;url=${deployment(target).base}"`)
-    ) {
-      problems.push(`${path}: legacy homepage must immediately redirect to the current root`);
+    const refresh = meta.filter(
+      (tag) => attribute(tag, 'http-equiv')?.trim().toLowerCase() === 'refresh',
+    );
+    if (path === 'home/index.html') {
+      if (refresh.length !== 1 || attribute(refresh[0], 'content') !== `0;url=${context.base}`)
+        problems.push(`${path}: legacy homepage must immediately redirect to the current root`);
+    } else if (canonicals.has(path) && refresh.length) {
+      problems.push(`${path}: content page must not use meta refresh`);
     }
     if (target === 'preview') {
       if (!noindex) problems.push(`${path}: preview page is missing noindex`);
@@ -127,7 +134,12 @@ export function artifactProblems(
     if (!own) {
       if (!noindex) problems.push(`${path}: a page without a route must stay noindex`);
     } else {
-      if (noindex) problems.push(`${path}: production page is marked noindex`);
+      if (
+        noindex ||
+        blockedCrawlers.includes('googlebot') ||
+        blockedCrawlers.includes('googlebot-news')
+      )
+        problems.push(`${path}: production page is marked noindex`);
       if (canonical !== own || canonicalTags.length !== 1)
         problems.push(`${path}: production canonical must be ${own}`);
       const route = ROUTES.find(({ cs, en }) =>

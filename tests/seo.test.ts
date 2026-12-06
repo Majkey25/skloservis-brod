@@ -307,12 +307,33 @@ test('artifact checks refuse a preview or production build with the wrong indexi
   assert.deepEqual(artifactProblems('preview', previewPages, 'User-agent: *\nAllow: /\n', ''), []);
   const productionPages = [
     ...paths.map((path) =>
-      page(path, 'index, follow', `${origin}/${path.replace(/index\.html$/, '')}`),
+      page(
+        path,
+        'index, follow, max-image-preview:none',
+        `${origin}/${path.replace(/index\.html$/, '')}`,
+      ),
     ),
     page('404.html', 'noindex, follow'),
     redirect('production'),
   ];
   assert.deepEqual(artifactProblems('production', productionPages, robotsLine, sitemap), []);
+  for (const meta of [
+    '<meta http-equiv="refresh" content="0;url=/en/">',
+    "<META content='5; URL=/en/' HTTP-EQUIV=Refresh>",
+  ]) {
+    const changed = productionPages.map((item) =>
+      paths.includes(item.path) ? { ...item, html: item.html + meta } : item,
+    );
+    assert.deepEqual(
+      artifactProblems('production', changed, robotsLine, sitemap),
+      paths.map((path) => `${path}: content page must not use meta refresh`),
+    );
+  }
+  const mentionsRefresh = productionPages.map((item) => ({
+    ...item,
+    html: `${item.html}<meta name="description" content="Text http-equiv=refresh"><!-- <meta http-equiv=refresh> -->`,
+  }));
+  assert.deepEqual(artifactProblems('production', mentionsRefresh, robotsLine, sitemap), []);
   const withoutRedirect = productionPages.filter(({ path }) => path !== 'home/index.html');
   assert.ok(
     artifactProblems('production', withoutRedirect, robotsLine, sitemap).some((problem) =>
@@ -378,6 +399,16 @@ test('artifact checks refuse a preview or production build with the wrong indexi
     const reordered = previewPages.map((item) => ({ ...item, html: swap(item.html) }));
     assert.deepEqual(artifactProblems('preview', reordered, 'User-agent: *\n', ''), [], meta);
   }
+  const crawlerBlock = [
+    {
+      ...productionPages[0],
+      html: `${productionPages[0].html}<meta name=googlebot content=noindex>`,
+    },
+    ...productionPages.slice(1),
+  ];
+  assert.deepEqual(artifactProblems('production', crawlerBlock, robotsLine, sitemap), [
+    'index.html: production page is marked noindex',
+  ]);
   // The exact page inventory matters, not just the count.
   const replaced = [...productionPages.slice(1), page('other/index.html', 'noindex, follow')];
   const replacedProblems = artifactProblems('production', replaced, robotsLine, sitemap);
