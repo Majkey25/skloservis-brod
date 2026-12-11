@@ -1,14 +1,14 @@
 ---
-import { Picture } from 'astro:assets';
 import { getAbout, getContact, getGallery, getServices, getSettings } from '../content';
 import { pageUrl, type Language, type ServiceSlug } from '../lib/urls';
-import { homePhoto } from '../lib/gallery';
+import { homePhoto, isServiceCategory } from '../lib/gallery';
 import CompanyMetrics from './CompanyMetrics.astro';
 import Contact from './Contact.astro';
 import ContactLink from './ContactLink.astro';
 import Gallery from './Gallery.astro';
 import Icon from './Icon.astro';
 import ProductIcon from './ProductIcon.astro';
+import ProjectPhoto from './ProjectPhoto.astro';
 import Reputation from './Reputation.astro';
 import ServiceHighlights from './ServiceHighlights.astro';
 
@@ -28,8 +28,11 @@ const url = (page: Parameters<typeof pageUrl>[0]) => pageUrl(page, lang, import.
 const labels = {
   cs: {
     enquiry: 'Nezávazná poptávka',
-    projects: 'Ukázky naší práce',
-    call: 'Zavolejte',
+    projects: 'Realizace',
+    previous: 'Předchozí realizace',
+    next: 'Další realizace',
+    error: 'Fotografii se nepodařilo načíst. Zkuste jinou realizaci.',
+    call: 'Zavolat',
     products: 'Všechny produkty',
     process: 'Jak probíhá zakázka',
     steps: ['Návrh', 'Zaměření', 'Výroba', 'Montáž'],
@@ -38,7 +41,10 @@ const labels = {
   },
   en: {
     enquiry: 'Project enquiry',
-    projects: 'View our work',
+    projects: 'Our work',
+    previous: 'Previous project',
+    next: 'Next project',
+    error: 'The photo could not be loaded. Try another project.',
     call: 'Call us',
     products: 'All products',
     process: 'How your project takes shape',
@@ -48,6 +54,15 @@ const labels = {
   },
 }[lang];
 const hero = homePhoto(gallery);
+const projects = hero
+  ? [
+      hero,
+      ...['staircase-glass-wall', 'kitchen-window-splashback', 'shower-black-fittings']
+        .map((name) => gallery.find((item) => item.image.src.includes(`/${name}.`)))
+        .filter((item) => item !== undefined)
+        .filter((item) => item !== hero),
+    ]
+  : [];
 const featuredSlugs: ServiceSlug[] = [
   'sklenene-dvere',
   'sklenene-zabradli',
@@ -63,7 +78,7 @@ const otherServices = services.filter((service) => !featuredSlugs.includes(servi
 const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 ---
 
-<section class="home-hero" aria-labelledby="home-title">
+<section class:list={['home-hero', { 'home-hero--plain': !hero }]} aria-labelledby="home-title">
   <div class="home-hero__copy">
     <h1 id="home-title">{settings[`hero_title_${lang}`]}</h1>
     <p class="lead">{settings[`hero_text_${lang}`]}</p>
@@ -82,26 +97,54 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
         <Icon name="phone" />
         {labels.call}
       </ContactLink>
+      <a class="text-link" href={`${url('contact')}#workshop`}>
+        <Icon name="location" />
+        {contact.address.street}
+      </a>
     </p>
   </div>
   {hero && (
-    <figure class="home-hero__media">
-      <Picture
-        src={hero.image}
-        alt={hero[`alt_${lang}`]}
-        formats={['avif', 'webp']}
-        widths={[400, 720, 800, 1000, hero.image.width].filter(
-          (width, index, all) => width <= hero.image.width && all.indexOf(width) === index,
-        )}
-        sizes="(min-width: 48rem) 50vw, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
+    <figure class="home-hero__media" aria-label={labels.projects}>
+      <div class="home-projects" aria-live="polite" aria-atomic="true">
+        {projects.map((photo, index) => {
+          const service = services.find((item) => item.slug === photo.category);
+          const href = isServiceCategory(photo.category)
+            ? url(photo.category)
+            : `${url('gallery')}#gallery-${photo.category}`;
+          return (
+            <a class="home-project" href={href} hidden={index !== 0}>
+              <ProjectPhoto
+                photo={photo}
+                lang={lang}
+                sizes="(min-width: 48rem) 50vw, 100vw"
+                maxWidth={1600}
+                priority={index === 0}
+              />
+              <span class="home-project__title">
+                {service?.[`title_${lang}`] ?? labels.projects}
+                <Icon name="arrow-right" />
+              </span>
+            </a>
+          );
+        })}
+      </div>
       {/* Two frosted sliding doors part over the already painted photo, so LCP is not delayed. */}
       <span class="home-hero__doors" aria-hidden="true">
         <span />
         <span />
+      </span>
+      {projects.length > 1 && (
+        <div class="home-project-controls" hidden>
+          <button type="button" aria-label={labels.previous}>
+            <Icon name="arrow-left" />
+          </button>
+          <button type="button" aria-label={labels.next}>
+            <Icon name="arrow-right" />
+          </button>
+        </div>
+      )}
+      <span class="home-project-error" role="status" hidden>
+        {labels.error}
       </span>
     </figure>
   )}
@@ -126,6 +169,46 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
   })();
 </script>
 
+<script>
+  function initializeProjects() {
+    const controls = document.querySelector<HTMLElement>('.home-project-controls[hidden]');
+    if (!controls) return;
+    const slides = document.querySelectorAll<HTMLAnchorElement>('.home-project');
+    const error = document.querySelector<HTMLElement>('.home-project-error')!;
+    let target = 0;
+    let request = 0;
+    controls.querySelectorAll('button').forEach((button, index) => {
+      button.addEventListener('click', async () => {
+        const current = ++request;
+        target = (target + (index ? 1 : -1) + slides.length) % slides.length;
+        const slide = slides[target]!;
+        const image = slide.querySelector('img')!;
+        error.hidden = true;
+        controls.setAttribute('aria-busy', 'true');
+        // Keep the current link and photo together until the requested photo is ready.
+        image.loading = 'eager';
+        try {
+          await image.decode();
+        } catch {
+          if (current === request) {
+            error.hidden = false;
+            controls.removeAttribute('aria-busy');
+          }
+          return;
+        }
+        if (current !== request || !controls.isConnected) return;
+        controls.removeAttribute('aria-busy');
+        if (!slide.hidden) return;
+        slide.classList.add('is-entering');
+        slides.forEach((item) => (item.hidden = item !== slide));
+      });
+    });
+    controls.hidden = false;
+  }
+  initializeProjects();
+  document.addEventListener('astro:page-load', initializeProjects);
+</script>
+
 <ServiceHighlights lang={lang} />
 
 <section class="section home-products" aria-labelledby="home-products-title">
@@ -146,14 +229,11 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
         >
           {photo && (
             <span class="home-product__media">
-              <Picture
-                src={photo.image}
-                alt={photo[`alt_${lang}`]}
-                formats={['avif', 'webp']}
-                widths={[280, 480, 640].filter((width) => width <= photo.image.width)}
+              <ProjectPhoto
+                photo={photo}
+                lang={lang}
+                maxWidth={720}
                 sizes="(min-width: 70rem) 18rem, (min-width: 48rem) 23vw, 46vw"
-                loading="lazy"
-                decoding="async"
               />
             </span>
           )}
@@ -244,8 +324,17 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
-    min-height: 34rem;
-    min-height: min(34rem, 68svh);
+    min-height: clamp(32rem, 66svh, 44rem);
+  }
+
+  .home-hero--plain {
+    display: block;
+    width: min(100%, 1240px);
+    margin-inline: auto;
+  }
+
+  .home-hero--plain .home-hero__copy {
+    padding-inline: 1.5rem;
   }
 
   .home-hero__copy {
@@ -271,7 +360,9 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
     .home-hero__doors > span {
       position: relative;
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      background:
+        linear-gradient(115deg, transparent 38%, var(--glass-edge) 39%, transparent 62%),
+        color-mix(in srgb, var(--surface) 72%, transparent);
       box-shadow: inset 0 0 0 1px var(--glass-edge);
     }
 
@@ -307,11 +398,11 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
       animation-name: home-hero-door-right;
     }
 
-    :global(html[data-entry='pending']) .home-hero__media :global(img) {
+    :global(html[data-entry='pending']) .home-project:first-child :global(img) {
       transform: scale(1.12);
     }
 
-    :global(html[data-entry='play']) .home-hero__media :global(img) {
+    :global(html[data-entry='play']) .home-project:first-child :global(img) {
       animation: home-hero-settle 1700ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
     }
   }
@@ -335,17 +426,18 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
   }
 
   .home-hero h1 {
-    max-width: 13ch;
-    margin: 0 0 1.5rem;
-    font-size: clamp(2.75rem, 4.7vw, 4.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
+    max-width: 16ch;
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 4.65vw, 4.75rem);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
     text-wrap: balance;
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
   }
 
   .home-hero .lead {
-    max-width: 38ch;
+    max-width: 42ch;
+    text-wrap: pretty;
   }
 
   .home-actions {
@@ -359,8 +451,9 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem 0.6rem;
-    margin-top: 1.5rem;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1rem;
+    font-size: 1rem;
   }
 
   .home-call .text-link {
@@ -368,13 +461,119 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     align-items: center;
     gap: 0.4rem;
     min-height: 44px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line);
   }
 
   .home-hero__media {
+    --inset: clamp(1rem, 2.5vw, 2.5rem);
     position: relative;
     min-width: 0;
     margin: 0;
     overflow: hidden;
+    background: var(--surface);
+  }
+
+  .home-project {
+    position: absolute;
+    inset: 0;
+    text-decoration: none;
+    color: white;
+    overflow: hidden;
+  }
+
+  .home-project:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -6px;
+  }
+
+  .home-project__title {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 5rem calc(var(--inset) + 7rem) var(--inset) var(--inset);
+    min-height: calc(44px + 5rem + var(--inset));
+    background: linear-gradient(transparent, rgb(3 23 32 / 82%) 5rem);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .home-project-controls:not([hidden]) {
+    position: absolute;
+    right: var(--inset);
+    bottom: var(--inset);
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .home-project-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgb(3 23 32 / 48%);
+    border: 1px solid rgb(255 255 255 / 75%);
+    color: white;
+    transition:
+      color var(--dur-fast) var(--ease),
+      background-color var(--dur-fast) var(--ease);
+  }
+
+  .home-project-controls button:focus-visible {
+    outline-color: white;
+    outline-offset: 2px;
+  }
+
+  .home-project-controls[aria-busy] button {
+    cursor: progress;
+  }
+
+  .home-project-error {
+    position: absolute;
+    inset: var(--inset) var(--inset) auto;
+    padding: 0.5rem;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .home-project-controls button:hover {
+      background: white;
+      color: #071e28;
+    }
+
+    .home-call a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-project.is-entering:not([hidden]) :global(picture) {
+      animation: project-in var(--dur-bleed) var(--ease);
+    }
+
+    .home-project.is-entering .home-project__title {
+      animation: caption-in 240ms var(--ease) 60ms backwards;
+    }
+  }
+
+  @keyframes project-in {
+    from {
+      transform: scale(1.055);
+      opacity: 0.68;
+    }
+  }
+
+  @keyframes caption-in {
+    from {
+      transform: translateY(0.75rem);
+    }
   }
 
   .home-hero__media :global(picture) {
@@ -688,32 +887,31 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
       grid-template-columns: minmax(0, 1fr);
     }
 
-    /* The same single photo becomes the backdrop of the copy, so the copy alone sets the height.
-       A veil in the page colour shows the photo behind the headline and frosts it below, where
-       the smaller text needs full contrast in both themes. */
     .home-hero {
-      position: relative;
       min-height: 0;
     }
 
     .home-hero__copy {
-      position: relative;
-      z-index: 1;
-      padding: 3rem 1.5rem;
-      background: linear-gradient(
-        color-mix(in srgb, var(--bg) var(--photo-veil), transparent),
-        color-mix(in srgb, var(--bg) 90%, transparent) 9rem
-      );
+      padding: 2rem 1.5rem 1.25rem;
     }
 
     .home-hero__media {
-      position: absolute;
-      inset: 0;
+      height: clamp(17rem, 72vw, 25rem);
     }
 
     .home-hero h1 {
       max-width: 17ch;
-      font-size: clamp(2.25rem, 9vw, 3rem);
+      font-size: clamp(2.1rem, 9.5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .home-actions {
+      margin-top: 1.25rem;
+      gap: 0.625rem;
+    }
+
+    .home-call {
+      margin-top: 0.5rem;
     }
 
     .home-section-heading {
@@ -744,6 +942,24 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
     .home-hero__copy {
       padding-inline: 1rem;
+    }
+
+    .home-actions .button {
+      padding: 0.65rem 0.85rem;
+      gap: 0.4rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 23rem) {
+    .home-actions .button {
+      padding-inline: 0.625rem;
+      font-size: 0.9375rem;
+    }
+  }
+  @media (max-width: 21rem) {
+    .home-actions .button {
+      width: 100%;
     }
   }
 

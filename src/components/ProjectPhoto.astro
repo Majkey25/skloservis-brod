@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import type { GalleryItem } from '../content';
+import type { Language } from '../lib/urls';
+
+interface Props {
+  photo: GalleryItem;
+  lang: Language;
+  sizes: string;
+  priority?: boolean;
+  maxWidth?: number;
+}
+
+const { photo, lang, sizes, priority = false, maxWidth = 960 } = Astro.props;
+const width = Math.min(maxWidth, photo.image.width);
+// Reuse the same renditions wherever the workshop photo appears. Never enlarge small CMS uploads.
+const widths = [...[336, 480, 720, 960, 1200].filter((size) => size < width), width];
+---
+
+<Picture
+  src={photo.image}
+  alt={photo[`alt_${lang}`]}
+  formats={['avif']}
+  fallbackFormat="webp"
+  width={width}
+  widths={widths}
+  sizes={priority ? sizes : `auto, ${sizes}`}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding="async"
+/>

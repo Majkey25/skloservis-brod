@@ -1,5 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
+import ProjectPhoto from './ProjectPhoto.astro';
+import Icon from './Icon.astro';
 import { getAbout, getContact, getGallery, getServices } from '../content';
 import { pageUrl, type Language, type ServiceSlug } from '../lib/urls';
 import Gallery from './Gallery.astro';
@@ -30,7 +31,7 @@ const labels = {
     enquiry: 'Poptat tento výrobek',
     prepare: 'Co uvést do poptávky',
     examples: 'Ukázky provedení',
-    gallery: 'Prohlédnout fotografie tohoto výrobku',
+    gallery: 'Všechny fotky',
     related: 'Další skleněné výrobky',
     contact: 'Probrat zadání',
   },
@@ -39,7 +40,7 @@ const labels = {
     enquiry: 'Enquire about this product',
     prepare: 'What to include in your enquiry',
     examples: 'Examples of our work',
-    gallery: 'Browse photos of this product',
+    gallery: 'All photos',
     related: 'More glass products',
     contact: 'Discuss your requirements',
   },
@@ -160,6 +161,10 @@ const related = services.filter((item) => item.slug !== slug);
       <div class="service-hero__intro">
         <h1 id="service-title">{service[`title_${lang}`]}</h1>
         <p class="lead">{service[`text_${lang}`]}</p>
+        <a class="button" href={url('contact')}>
+          <Icon name="mail" />
+          {labels.enquiry}
+        </a>
       </div>
       {hero && (
         <figure class="service-hero__media">
@@ -171,34 +176,35 @@ const related = services.filter((item) => item.slug !== slug);
             data-astro-reload
             data-astro-prefetch="false"
           >
-            <Picture
-              src={hero.image}
-              alt={hero[`alt_${lang}`]}
-              formats={['avif', 'webp']}
-              widths={[360, 600, 720, 800, 900, Math.min(1200, hero.image.width)].filter(
-                (width, index, all) => width <= hero.image.width && all.indexOf(width) === index,
-              )}
+            <ProjectPhoto
+              photo={hero}
+              lang={lang}
+              maxWidth={1200}
               sizes={`(min-width: 70rem) ${(620 * heroWidthRatio).toFixed(2)}px, (min-width: 48rem) ${(46 * heroWidthRatio).toFixed(2)}vw, ${(100 * heroWidthRatio).toFixed(2)}vw`}
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
+              priority
             />
+            <span class="service-zoom" aria-hidden="true">
+              <Icon name="expand" />
+            </span>
           </a>
           <figcaption>
-            <a class="text-link" href={`#${heroId}-gallery`}>
-              {labels.gallery}
-            </a>
+            <span>{hero[`caption_${lang}`] ?? hero[`alt_${lang}`]}</span>
+            {photos.length > 1 && (
+              <a class="text-link" href={`#${heroId}-gallery`}>
+                <Icon name="image" /> {labels.gallery} ({photos.length})
+              </a>
+            )}
           </figcaption>
         </figure>
       )}
       <div class="service-hero__copy">
         {service.details?.map((detail) => (
-          <div class="service-prompts">
+          <div class="service-prompts" data-reveal="rise">
             <h2>{detail[`title_${lang}`]}</h2>
             <p>{detail[`text_${lang}`]}</p>
           </div>
         ))}
-        <div class="service-prompts">
+        <div class="service-prompts service-prepare" data-reveal="rise">
           <h2>{labels.prepare}</h2>
           <ul>
             {prompts[slug][lang].map((prompt) => (
@@ -206,9 +212,6 @@ const related = services.filter((item) => item.slug !== slug);
             ))}
           </ul>
         </div>
-        <a class="button" href={url('contact')}>
-          {labels.enquiry}
-        </a>
       </div>
     </div>
   </div>
@@ -224,8 +227,8 @@ const related = services.filter((item) => item.slug !== slug);
     <ul class="service-related__links">
       {related.map((item) => (
         <li>
-          <a class="text-link" href={url(item.slug)}>
-            {item[`title_${lang}`]}
+          <a href={url(item.slug)}>
+            {item[`title_${lang}`]} <Icon name="arrow-right" />
           </a>
         </li>
       ))}
@@ -279,6 +282,10 @@ const related = services.filter((item) => item.slug !== slug);
     grid-area: intro;
   }
 
+  .service-hero__intro .button {
+    margin-top: 1.25rem;
+  }
+
   .service-hero__copy {
     grid-area: copy;
   }
@@ -305,7 +312,21 @@ const related = services.filter((item) => item.slug !== slug);
   }
 
   .service-prompts h2 {
-    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .service-prepare {
+    border: 0;
+    padding: 1.5rem;
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+
+  .service-prepare li::marker {
+    color: var(--accent);
   }
 
   .service-prompts ul {
@@ -336,12 +357,47 @@ const related = services.filter((item) => item.slug !== slug);
   }
 
   .service-hero__media > a {
+    position: relative;
     display: block;
+    cursor: zoom-in;
+  }
+
+  .service-zoom {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--bg);
+    color: var(--accent);
+    border-radius: 50%;
+    box-shadow: var(--lift);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .service-hero__media > a:hover .service-zoom {
+      transform: scale(1.12);
+    }
+  }
+
+  .service-hero__media figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 1rem;
+    padding-top: 0.5rem;
+    font-size: var(--step--1);
+    color: var(--muted);
   }
 
   .service-hero__media figcaption a {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 44px;
   }
 
@@ -350,18 +406,32 @@ const related = services.filter((item) => item.slug !== slug);
   }
 
   .service-related__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0 2rem;
     margin: 2rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .service-related__links a {
-    display: inline-flex;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    min-height: 44px;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    height: 100%;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    font-weight: 600;
+    transition:
+      color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease);
+  }
+
+  .service-related__links a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    border-color: currentColor;
   }
 
   .service-contact {

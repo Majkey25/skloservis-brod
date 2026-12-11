@@ -331,7 +331,7 @@ const enquiryTexts = JSON.stringify({
       </div>
 
       {!compact && (
-        <div class="contact__business">
+        <div class="contact__business" id="workshop">
           <h2>{settings.name}</h2>
           <p>
             {copy.companyId}: {contact.company_id}
@@ -523,9 +523,18 @@ const enquiryTexts = JSON.stringify({
   }
 
   .contact__enquiry {
-    padding: clamp(1.5rem, 3.5vw, 3rem);
+    padding: clamp(1rem, 3.5vw, 3rem);
     background: var(--surface);
     border-radius: var(--radius, 6px);
+  }
+
+  .contact__enquiry h2 {
+    margin-bottom: 0.75rem;
+    font-size: var(--step-2);
+  }
+
+  .contact:not(.contact--compact) .contact__actions--methods {
+    margin-top: 1.5rem;
   }
 
   .contact__actions {
@@ -539,6 +548,8 @@ const enquiryTexts = JSON.stringify({
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
   }
 
   .contact__actions--methods > * {
@@ -550,6 +561,18 @@ const enquiryTexts = JSON.stringify({
   .contact__actions--methods .button {
     padding-inline: 0.5rem;
     gap: 0.35rem;
+  }
+
+  @media (max-width: 30rem) {
+    .contact__actions--methods {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    .contact__actions--methods {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .contact__copy {
@@ -620,6 +643,14 @@ const enquiryTexts = JSON.stringify({
     background: var(--bg);
     color: var(--text);
     font: inherit;
+    transition:
+      border-color var(--dur-fast) var(--ease),
+      box-shadow var(--dur-fast) var(--ease);
+  }
+
+  .contact__input:focus {
+    border-color: var(--accent);
+    box-shadow: inset 0 -2px var(--accent);
   }
 
   textarea.contact__input {
@@ -665,10 +696,6 @@ const enquiryTexts = JSON.stringify({
   @media (max-width: 48rem) {
     .contact__layout {
       grid-template-columns: minmax(0, 1fr);
-    }
-
-    .contact__enquiry {
-      padding: 1.5rem;
     }
 
     .contact__business {

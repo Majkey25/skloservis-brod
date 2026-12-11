@@ -9,8 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const [about, gallery] = await Promise.all([getAbout(), getGallery()]);
-// A 1600px pergola photo downscaled from a 4000px original stays sharp across wide screens;
-// the 88% tint hides compression, so quality 40 keeps the background light.
+// The 88% tint leaves only the silhouette visible, even on large displays.
 const photo =
   gallery.find((item) => item.image.src.includes('wp-1998-timber-pergola-glass-panels')) ??
   gallery[0];
@@ -46,11 +45,14 @@ const copy = {
       <Picture
         src={photo.image}
         alt=""
-        formats={['avif', 'webp']}
-        widths={[640, 800, 960, 1280, 1600]}
+        formats={['avif']}
+        fallbackFormat="webp"
+        width={Math.min(800, photo.image.width)}
+        widths={photo.image.width > 480 ? [480, Math.min(800, photo.image.width)] : undefined}
         sizes="100vw"
-        quality={40}
+        quality={32}
         loading="lazy"
+        fetchpriority="low"
         decoding="async"
       />
     </div>
