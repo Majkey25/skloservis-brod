@@ -14,7 +14,9 @@ interface Props {
 const { photo, lang, sizes, priority = false, maxWidth = 960 } = Astro.props;
 const width = Math.min(maxWidth, photo.image.width);
 // Reuse the same renditions wherever the workshop photo appears. Never enlarge small CMS uploads.
-const widths = [...[336, 480, 720, 960, 1200].filter((size) => size < width), width];
+// A 412px screen at 1.75x needs 721px. Keep the extra step for lead photos only.
+const sizesInPixels = [336, 480, 720, ...(priority ? [800] : []), 960, 1200];
+const widths = [...sizesInPixels.filter((size) => size < width), width];
 ---
 
 <Picture
