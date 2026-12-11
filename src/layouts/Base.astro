@@ -18,7 +18,7 @@ import {
   pageSeo,
   defaultDescription,
   localBusiness,
-  serviceBreadcrumbs,
+  serviceMetadata,
   socialPreview,
   primaryImage,
   website,
@@ -66,7 +66,7 @@ const business = metadata.business
   ? localBusiness(seo, settings, contact, await getHours(), await getAbout(), logo.src)
   : undefined;
 const siteName = metadata.website ? website(seo) : undefined;
-const breadcrumbs = serviceBreadcrumbs(seo, Astro.url.pathname, lang, service);
+const serviceInfo = serviceMetadata(seo, Astro.url.pathname, lang, service);
 const socialImage = socialPreview(seo, Astro.url.pathname, lang, gallery);
 const searchImage = primaryImage(seo, Astro.url.pathname, lang, gallery);
 // Apply bookmarked gallery filters before image loading, including without JavaScript.
@@ -191,7 +191,12 @@ const galleryFilterStyles =
     ))}
     {siteName && <script type="application/ld+json" is:inline set:html={jsonLd(siteName)} />}
     {business && <script type="application/ld+json" is:inline set:html={jsonLd(business)} />}
-    {breadcrumbs && <script type="application/ld+json" is:inline set:html={jsonLd(breadcrumbs)} />}
+    {serviceInfo && (
+      <>
+        <script type="application/ld+json" is:inline set:html={jsonLd(serviceInfo.breadcrumbs)} />
+        <script type="application/ld+json" is:inline set:html={jsonLd(serviceInfo.offering)} />
+      </>
+    )}
     {searchImage && <script type="application/ld+json" is:inline set:html={jsonLd(searchImage)} />}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />

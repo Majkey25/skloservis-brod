@@ -839,17 +839,24 @@ test('legal pages and unknown URLs describe their own content instead of the hom
   }
 });
 
-test('service breadcrumbs reflect the visible localized products trail and editable service title', () => {
-  assert.equal(typeof seo.serviceBreadcrumbs, 'function');
+test('service metadata matches the localized trail, visible offer and workshop identity', () => {
+  const provider = localBusiness(production, settings, contact, hours)!;
   for (const [slug, slug_en] of Object.entries(SERVICE_ROUTES)) {
     const service = {
       slug: slug as ServiceSlug,
       title_cs: `Výrobek ${slug}`,
       title_en: `Product ${slug_en}`,
+      text_cs: `Popis ${slug}`,
+      text_en: `Description ${slug_en}`,
     };
     for (const lang of ['cs', 'en'] as const) {
       const path = lang === 'cs' ? `/${slug}/` : `/en/${slug_en}/`;
-      const data = seo.serviceBreadcrumbs(production, path, lang, service)!;
+      const { breadcrumbs: data, offering } = seo.serviceMetadata(production, path, lang, service)!;
+      assert.equal(offering['@type'], 'Service');
+      assert.equal(offering.name, service[`title_${lang}`]);
+      assert.equal(offering.description, service[`text_${lang}`]);
+      assert.equal(offering.url, pageSeo(production, path, lang).canonical);
+      assert.equal(offering.provider['@id'], provider['@id']);
       assert.equal(data['@type'], 'BreadcrumbList');
       assert.deepEqual(data.itemListElement, [
         {
@@ -866,20 +873,22 @@ test('service breadcrumbs reflect the visible localized products trail and edita
         },
       ]);
       assert.equal(
-        seo.serviceBreadcrumbs(preview, `/skloservis-brod${path}`, lang, service),
+        seo.serviceMetadata(preview, `/skloservis-brod${path}`, lang, service),
         undefined,
       );
       assert.equal(
-        seo.serviceBreadcrumbs(production, path, lang === 'cs' ? 'en' : 'cs', service),
+        seo.serviceMetadata(production, path, lang === 'cs' ? 'en' : 'cs', service),
         undefined,
       );
-      assert.equal(seo.serviceBreadcrumbs(production, path, lang, undefined), undefined);
+      assert.equal(seo.serviceMetadata(production, path, lang, undefined), undefined);
     }
   }
   const service = {
     slug: 'sklenene-dvere' as const,
     title_cs: '</script><script>alert(1)</script>',
     title_en: 'Doors',
+    text_cs: 'Popis </script>',
+    text_en: 'Description',
   };
   for (const path of [
     '/404.html',
@@ -888,11 +897,13 @@ test('service breadcrumbs reflect the visible localized products trail and edita
     '/sklenene-zabradli/',
     '/en/glass-doors/',
   ]) {
-    assert.equal(seo.serviceBreadcrumbs(production, path, 'cs', service), undefined);
+    assert.equal(seo.serviceMetadata(production, path, 'cs', service), undefined);
   }
-  const data = seo.serviceBreadcrumbs(production, '/sklenene-dvere/', 'cs', service)!;
-  assert.doesNotMatch(jsonLd(data), /</);
-  assert.deepEqual(JSON.parse(jsonLd(data)), data);
+  const result = seo.serviceMetadata(production, '/sklenene-dvere/', 'cs', service)!;
+  for (const data of [result.breadcrumbs, result.offering]) {
+    assert.doesNotMatch(jsonLd(data), /</);
+    assert.deepEqual(JSON.parse(jsonLd(data)), data);
+  }
 });
 
 test('social photographs belong to the actual localized page and never substitute another product', () => {

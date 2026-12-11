@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import ProjectPhoto from './ProjectPhoto.astro';
 import { getGallery, getServices, getSettings } from '../content';
 import { pageUrl, type Language } from '../lib/urls';
 import FlipCard from './FlipCard.astro';
@@ -62,21 +62,12 @@ const labels = {
                 )}
                 {photo && (
                   <span class="product__media">
-                    <Picture
-                      src={photo.image}
-                      alt={photo[`alt_${lang}`]}
-                      formats={['avif', 'webp']}
-                      widths={[
-                        ...new Set(
-                          [320, 480, Math.min(720, photo.image.width)].filter(
-                            (width) => width <= photo.image.width,
-                          ),
-                        ),
-                      ]}
+                    <ProjectPhoto
+                      photo={photo}
+                      lang={lang}
+                      maxWidth={720}
                       sizes="(min-width: 70rem) 24rem, (min-width: 60rem) 30vw, (min-width: 40rem) 46vw, 100vw"
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      fetchpriority={index === 0 ? 'high' : undefined}
-                      decoding="async"
+                      priority={index === 0}
                     />
                   </span>
                 )}

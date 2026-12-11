@@ -61,21 +61,25 @@
   slug_en: glass-partitions
   title_cs: Skleněná stěna
   title_en: Glass partitions
-  text_cs: Skleněné stěny a příčky rozdělují obytné i kancelářské prostory a propouštějí světlo. Nabízíme čiré, matované i dekorované provedení a kombinace se skleněnými dveřmi. Řešení přizpůsobíme danému prostoru.
-  text_en: Glass walls and partitions divide living and office spaces while allowing light through. Options include clear, frosted and decorated glass, combined with glass doors where required. Each solution is planned for its space.
+  text_cs: Skleněná příčka oddělí pracovnu od obývacího pokoje nebo zasedací místnost od kanceláře a propustí denní světlo. Vyrobíme ji na míru jako pevnou stěnu nebo s posuvnými či otočnými dveřmi.
+  text_en: A glass partition separates a study from a living room or a meeting room from an office while letting daylight through. We make fixed partitions and walls with sliding or hinged doors to fit your space.
   details:
-    - title_cs: Skleněná stěna s posuvnými nebo otočnými dveřmi
-      title_en: Glass partitions with sliding or hinged doors
-      text_cs: Posuvné dveře se odsouvají podél stěny. U otočných dveří počítejte s volným prostorem pro otevření křídla. Pro více soukromí můžete zvolit matované nebo vzorované sklo. Dekor lze vytvořit pískováním nebo fólií.
-      text_en: Sliding doors move along the partition. Hinged doors need clear space to swing open. For more privacy, you can choose frosted or patterned glass. We can add patterns by sandblasting the glass or applying a film.
     - title_cs: Co ovlivňuje cenu skleněné stěny?
       title_en: What affects the price of a glass partition?
-      text_cs: Cenu ovlivňují rozměry a členění stěny, provedení skla, typ dveří a podmínky montáže. Pro první poptávku stačí orientační rozměry. Přesné rozměry ověříme při zaměření zdarma.
-      text_en: The price depends on the size and layout of the partition, the glass finish, the type of door and the installation requirements. Approximate dimensions are enough for an initial enquiry. We confirm the exact measurements during a free site visit.
-  seo_title_cs: Skleněná stěna a příčky na míru
-  seo_title_en: Made-to-measure glass partitions and walls
-  seo_description_cs: Skleněná stěna na míru do bytu i kanceláře. Čiré, matované či dekorované sklo, posuvné nebo otočné dveře. Zjistěte, co ovlivňuje cenu. Kalkulace zdarma.
-  seo_description_en: Made-to-measure glass partitions for homes and offices, with sliding or hinged doors. See what affects the price and request a free quote.
+      text_cs: Cena závisí na šířce a výšce příčky, členění skla, povrchové úpravě, typu dveří a podmínkách montáže. Pro první nabídku nám stačí přibližné rozměry a místo realizace. Zaměření i kalkulaci máte zdarma.
+      text_en: The price depends on the width and height, panel layout, glass finish, door type and installation conditions. To get started, send us the approximate dimensions and project location. Measuring and the quote are free.
+    - title_cs: Kdy zvolit posuvné dveře a kdy otočné?
+      title_en: Should I choose sliding or hinged doors?
+      text_cs: Pokud by otevřené dveře překážely v průchodu, zvažte posuvné. Vedle otvoru potřebují místo, kam se křídlo odsune. U otočných dveří nechte před příčkou volný prostor pro celý oblouk otevírání.
+      text_en: Sliding doors keep a walkway clear but need space beside the opening for the panel to slide into. For hinged doors, leave enough room in front of the partition for the full swing of the door.
+    - title_cs: Jak zachovat světlo a získat soukromí?
+      title_en: How can I keep daylight and add privacy?
+      text_cs: Čiré sklo nechá průhled do vedlejší místnosti. Matované sklo rozostří výhled a propustí světlo. Pokud chcete zakrýt jen část příčky, můžeme vytvořit vzor pískováním nebo fólií.
+      text_en: Clear glass keeps the view into the next room. Frosted glass obscures the view while letting light through. For privacy across just part of the partition, we can add a pattern by sandblasting or applying a film.
+  seo_title_cs: Skleněná stěna na míru s dveřmi i bez nich
+  seo_title_en: Custom glass partitions with or without doors
+  seo_description_cs: Skleněná stěna do bytu či kanceláře. Porovnejte posuvné a otočné dveře, prohlédněte si realizace a zjistěte, co určuje cenu. Zaměření a nabídka zdarma.
+  seo_description_en: See fitted glass partitions for homes and offices. Compare sliding and hinged doors, explore finished projects and find out what affects the cost. Free measuring and quote.
 - slug: skleneny-obklad-do-kuchyne
   slug_en: glass-kitchen-splashbacks
   title_cs: Skleněný obklad do kuchyně

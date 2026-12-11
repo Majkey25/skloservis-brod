@@ -29,7 +29,8 @@ html:root[data-preference-transition] {
   --step-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   --step-3: clamp(1.875rem, 1.3rem + 2.2vw, 2.875rem);
   --step-4: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
-  --section: clamp(4rem, 8vw, 7rem);
+  --section: clamp(3rem, 6vw, 5.5rem);
+  --intro: clamp(2rem, 4vw, 4rem);
   --radius: 6px;
   --header-h: 72px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -42,8 +43,6 @@ html:root[data-preference-transition] {
   --glass: color-mix(in srgb, var(--bg) 78%, transparent);
   --glass-solid: color-mix(in srgb, var(--accent) 9%, var(--bg));
   --glass-edge: rgba(255, 255, 255, 0.75);
-  /* Page colour veiling a photo behind headline text; the bright photo needs more of it in dark. */
-  --photo-veil: 25%;
   --frost: 14px;
   --lift: 0 16px 42px rgb(7 30 40 / 0.12);
 }
@@ -62,7 +61,6 @@ html:root[data-preference-transition] {
   --warning-bg: #3b1714;
   --warning-line: #ff8a7a;
   --glass-edge: rgba(148, 229, 245, 0.2);
-  --photo-veil: 50%;
   --lift: 0 16px 42px rgb(0 0 0 / 0.28);
 }
 /* Without JS there is no data-theme, so the device setting applies here. */
@@ -82,7 +80,6 @@ html:root[data-preference-transition] {
     --warning-bg: #3b1714;
     --warning-line: #ff8a7a;
     --glass-edge: rgba(148, 229, 245, 0.2);
-    --photo-veil: 50%;
     --lift: 0 16px 42px rgb(0 0 0 / 0.28);
   }
 }
@@ -140,13 +137,13 @@ h2,
 h3 {
   font-family: var(--font-display);
   line-height: 1.13;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
   font-weight: 650;
   text-wrap: balance;
 }
 h1 {
   font-size: var(--step-4);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
   max-width: 16ch;
 }
 h2 {
@@ -180,6 +177,9 @@ summary:focus-visible {
 }
 .section {
   padding-block: var(--section);
+}
+main > .section:first-child {
+  padding-top: var(--intro);
 }
 .section-title {
   margin-bottom: 2rem;
@@ -282,14 +282,15 @@ summary:focus-visible {
   transform: none;
 }
 .page-intro {
-  padding-block: 4.5rem 2rem;
+  padding-block: var(--intro) 2rem;
 }
 .page-intro h1 {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   max-width: 22ch;
 }
 .page-intro .lead {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
+  max-width: 62ch;
 }
 .prose {
   max-width: 78ch;
@@ -413,7 +414,7 @@ html[data-preference-transition='theme']::view-transition-new(root) {
     width: calc(100% - 2rem);
   }
   .page-intro {
-    padding-block: 3rem 1.5rem;
+    padding-block: var(--intro) 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

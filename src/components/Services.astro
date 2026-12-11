@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import ProjectPhoto from './ProjectPhoto.astro';
 import { getAbout, getContact, getGallery, getServices, getSettings } from '../content';
 import { pageUrl, type Language } from '../lib/urls';
 import Icon from './Icon.astro';
@@ -59,17 +59,12 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     </div>
     {photo && (
       <figure class="services-photo">
-        <Picture
-          src={photo.image}
-          alt={photo[`alt_${lang}`]}
-          formats={['avif', 'webp']}
-          widths={[360, 600, 720, 800, 900, Math.min(1200, photo.image.width)].filter(
-            (width, index, all) => width <= photo.image.width && all.indexOf(width) === index,
-          )}
+        <ProjectPhoto
+          photo={photo}
+          lang={lang}
+          maxWidth={1200}
           sizes="(min-width: 70rem) 558px, (min-width: 48rem) 42vw, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
+          priority
         />
       </figure>
     )}

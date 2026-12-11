@@ -296,17 +296,21 @@ export function website(context: SeoContext) {
   };
 }
 
-/** Match the two visible breadcrumb items on service detail pages, never the shell's page ID. */
-export function serviceBreadcrumbs(
+const businessId = (context: SeoContext) => `${context.site}/#business`;
+
+/** Both statements must describe the same visible service on its own localized route. */
+export function serviceMetadata(
   context: SeoContext,
   pathname: string,
   lang: Language,
-  service: Pick<Service, 'slug' | 'title_cs' | 'title_en'> | undefined,
+  service: Pick<Service, 'slug' | 'title_cs' | 'title_en' | 'text_cs' | 'text_en'> | undefined,
 ) {
   const route = pageRoute(context, pathname, lang);
   if (context.target !== 'production' || !route || !service || route.id !== service.slug)
     return undefined;
-  return {
+  const url = new URL(route[lang], context.site).href;
+  const name = service[`title_${lang}`];
+  const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -319,10 +323,21 @@ export function serviceBreadcrumbs(
       {
         '@type': 'ListItem',
         position: 2,
-        name: service[`title_${lang}`],
-        item: new URL(route[lang], context.site).href,
+        name,
+        item: url,
       },
     ],
+  };
+  return {
+    breadcrumbs,
+    offering: {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name,
+      url,
+      description: service[`text_${lang}`],
+      provider: { '@id': businessId(context), '@type': 'Organization', name: SITE_NAME },
+    },
   };
 }
 
@@ -521,7 +536,7 @@ export function localBusiness(
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': `${context.site}/#business`,
+    '@id': businessId(context),
     name: settings.name,
     url: `${context.site}/`,
     identifier: contact.company_id,
@@ -542,7 +557,7 @@ export function localBusiness(
 export function jsonLd(
   value: NonNullable<
     | ReturnType<typeof localBusiness>
-    | ReturnType<typeof serviceBreadcrumbs>
+    | NonNullable<ReturnType<typeof serviceMetadata>>['breadcrumbs' | 'offering']
     | ReturnType<typeof website>
     | ReturnType<typeof primaryImage>
   >,
