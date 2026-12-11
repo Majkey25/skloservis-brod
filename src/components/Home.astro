@@ -324,7 +324,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
-    min-height: clamp(32rem, 66svh, 44rem);
+    min-height: clamp(34rem, 74svh, 48rem);
   }
 
   .home-hero--plain {
@@ -351,6 +351,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
   @media (prefers-reduced-motion: no-preference) {
     :global(html[data-entry]) .home-hero__doors {
+      --rail: clamp(1.5rem, 4vw, 3.25rem);
       position: absolute;
       inset: 0;
       display: grid;
@@ -360,68 +361,109 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
     .home-hero__doors > span {
       position: relative;
+      overflow: hidden;
+      /* Frosted safety stripes echo the etched glass in the workshop photograph. */
       background:
-        linear-gradient(115deg, transparent 38%, var(--glass-edge) 39%, transparent 62%),
-        color-mix(in srgb, var(--surface) 72%, transparent);
-      box-shadow: inset 0 0 0 1px var(--glass-edge);
+        repeating-linear-gradient(white 0 1px, transparent 1px 5px) center / 100% 11% no-repeat,
+        linear-gradient(175deg, rgb(209 247 255 / 52%), transparent 48%, rgb(3 41 57 / 43%)),
+        linear-gradient(110deg, transparent 26%, rgb(255 255 255 / 32%) 26.2%, transparent 48%),
+        color-mix(in srgb, var(--surface) 54%, transparent);
+      border-inline: 1px solid rgb(8 82 96 / 65%);
+      box-shadow:
+        inset 0 0 0 2px rgb(255 255 255 / 65%),
+        inset 0 0 0 4px rgb(25 117 131 / 32%),
+        inset 0 0 2rem rgb(0 89 103 / 15%),
+        0 0 1.5rem rgb(3 23 32 / 18%);
     }
 
-    /* A slim handle beside the meeting edge of each door. */
+    /* Each reflection moves across its own pane, independently of the door track. */
+    .home-hero__doors > span::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        112deg,
+        transparent 32%,
+        rgb(255 255 255 / 52%) 48%,
+        transparent 49% 51%,
+        rgb(255 255 255 / 30%) 51.5%,
+        transparent 67%
+      );
+      transform: translateX(-100%);
+    }
+
+    /* Satin steel pulls with a highlight along the rounded face. */
     .home-hero__doors > span::after {
       content: '';
       position: absolute;
       top: 50%;
-      width: 3px;
-      height: clamp(3rem, 18%, 6rem);
-      border-radius: 2px;
-      background: color-mix(in srgb, var(--accent) 55%, transparent);
+      width: clamp(0.45rem, 0.85vw, 0.8rem);
+      height: clamp(5rem, 26%, 11rem);
+      border-radius: 0.2rem;
+      background:
+        linear-gradient(170deg, transparent 33%, rgb(255 255 255 / 60%) 55%, transparent 68%),
+        linear-gradient(90deg, #324d57, #d6e5e9 24%, white 38%, #79939b 70%, #203e48);
+      box-shadow:
+        inset 0 1px 1px white,
+        0 1px 1px #142f39,
+        3px 4px 5px rgb(3 23 32 / 34%);
       translate: 0 -50%;
     }
 
-    .home-hero__doors > span:first-child {
-      border-right: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-    }
-
     .home-hero__doors > span:first-child::after {
-      right: 1.1rem;
+      right: var(--rail);
     }
 
     .home-hero__doors > span:last-child::after {
-      left: 1.1rem;
+      left: var(--rail);
     }
 
     :global(html[data-entry='play']) .home-hero__doors > span {
-      animation: home-hero-door 1150ms cubic-bezier(0.7, 0, 0.2, 1) 160ms both;
+      animation: home-hero-door 1450ms cubic-bezier(0.65, 0, 0.18, 1) 120ms both;
     }
 
     :global(html[data-entry='play']) .home-hero__doors > span:last-child {
       animation-name: home-hero-door-right;
     }
 
+    :global(html[data-entry='play']) .home-hero__doors > span::before {
+      animation: glass-reflection 1100ms var(--ease) both;
+    }
+
+    :global(html[data-entry='play']) .home-hero__doors > span:last-child::before {
+      animation-delay: 220ms;
+    }
+
     :global(html[data-entry='pending']) .home-project:first-child :global(img) {
-      transform: scale(1.12);
+      transform: scale(1.16);
     }
 
     :global(html[data-entry='play']) .home-project:first-child :global(img) {
-      animation: home-hero-settle 1700ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+      animation: home-hero-settle 2040ms cubic-bezier(0.22, 0.8, 0.22, 1) 160ms both;
+    }
+  }
+
+  @keyframes glass-reflection {
+    to {
+      transform: translateX(100%);
     }
   }
 
   @keyframes home-hero-door {
     to {
-      transform: translateX(-101%);
+      transform: translateX(calc(-100% - 2rem));
     }
   }
 
   @keyframes home-hero-door-right {
     to {
-      transform: translateX(101%);
+      transform: translateX(calc(100% + 2rem));
     }
   }
 
   @keyframes home-hero-settle {
     from {
-      transform: scale(1.12);
+      transform: scale(1.16);
     }
   }
 
@@ -468,6 +510,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
   .home-hero__media {
     --inset: clamp(1rem, 2.5vw, 2.5rem);
     position: relative;
+    isolation: isolate;
     min-width: 0;
     margin: 0;
     overflow: hidden;
@@ -489,6 +532,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
   .home-project__title {
     position: absolute;
+    z-index: 1;
     inset: auto 0 0;
     display: flex;
     align-items: center;
@@ -505,6 +549,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
   .home-project-controls:not([hidden]) {
     position: absolute;
+    z-index: 2;
     right: var(--inset);
     bottom: var(--inset);
     display: flex;
@@ -536,6 +581,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
 
   .home-project-error {
     position: absolute;
+    z-index: 2;
     inset: var(--inset) var(--inset) auto;
     padding: 0.5rem;
     background: var(--bg);
@@ -896,7 +942,8 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     }
 
     .home-hero__media {
-      height: clamp(17rem, 72vw, 25rem);
+      grid-row: 1;
+      height: clamp(16rem, min(88vw, 41svh), 27rem);
     }
 
     .home-hero h1 {
