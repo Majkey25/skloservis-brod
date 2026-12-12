@@ -300,9 +300,12 @@ document.addEventListener('astro:before-swap', (event) => {
 document.addEventListener('astro:after-swap', () => {
   initializePreferences();
   const position = navigation?.scroll;
-  const focusTarget = navigation?.language ? '.language-nav [aria-current="page"]' : '#main';
+  const focusTarget = navigation?.language
+    ? document.querySelector<HTMLElement>('.language-nav [aria-current="page"]')
+    : (document.querySelector<HTMLElement>(':target[tabindex="-1"]') ??
+      document.getElementById('main'));
   if (position) window.scrollTo({ ...position, behavior: 'instant' });
-  document.querySelector<HTMLElement>(focusTarget)?.focus({ preventScroll: true });
+  focusTarget?.focus({ preventScroll: true });
   if (navigation) navigation.scroll = undefined;
 });
 window.addEventListener('storage', (event) => {

@@ -158,7 +158,7 @@ const copy = {
           target.replaceChildren(frame);
           placeholder.hidden = true;
           loaded.hidden = false;
-          close.focus({ preventScroll: true });
+          close.focus();
         },
         { signal: this.#events.signal },
       );
@@ -169,7 +169,7 @@ const copy = {
           loaded.hidden = true;
           placeholder.hidden = false;
           pane?.style.removeProperty('--map-height');
-          load.focus({ preventScroll: true });
+          load.focus();
         },
         { signal: this.#events.signal },
       );
