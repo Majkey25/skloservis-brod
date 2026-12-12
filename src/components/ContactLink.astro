@@ -42,6 +42,8 @@ const Tag = copy || reveal ? 'button' : 'a';
 <script>
   import { contactUri, decodeContact } from '../lib/contact';
 
+  let latestCopyId = 0;
+
   // One delegated listener also handles links arriving through client navigation.
   document.addEventListener('click', async (event) => {
     if (!event.isTrusted || event.defaultPrevented || !(event.target instanceof Element)) return;
@@ -81,12 +83,14 @@ const Tag = copy || reveal ? 'button' : 'a';
     const status = document.querySelector<HTMLElement>('[data-copy-status]');
     const fallback = document.querySelector<HTMLInputElement>('[data-copy-fallback]');
     if (!status || !fallback) return;
+    const copyId = ++latestCopyId;
+    status.textContent = '';
     fallback.hidden = true;
     fallback.value = '';
     const cs = document.documentElement.lang === 'cs';
     try {
       await navigator.clipboard.writeText(value);
-      if (status.isConnected)
+      if (copyId === latestCopyId && status.isConnected)
         status.textContent = cs
           ? kind === 'phone'
             ? 'Telefonní číslo zkopírováno.'
@@ -95,13 +99,13 @@ const Tag = copy || reveal ? 'button' : 'a';
             ? 'Phone number copied.'
             : 'Email address copied.';
     } catch {
-      if (status.isConnected && fallback.isConnected) {
+      if (copyId === latestCopyId && status.isConnected && fallback.isConnected) {
         status.textContent = cs
           ? 'Zkopírujte označený údaj ručně.'
           : 'Copy the selected value manually.';
         fallback.value = value;
         fallback.hidden = false;
-        fallback.focus({ preventScroll: true });
+        fallback.focus();
         fallback.select();
       }
     }

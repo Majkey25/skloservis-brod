@@ -331,7 +331,7 @@ const enquiryTexts = JSON.stringify({
       </div>
 
       {!compact && (
-        <div class="contact__business" id="workshop">
+        <div class="contact__business" id="workshop" tabindex="-1">
           <h2>{settings.name}</h2>
           <p>
             {copy.companyId}: {contact.company_id}
@@ -599,6 +599,16 @@ const enquiryTexts = JSON.stringify({
 
   .contact__status:empty {
     margin: 0;
+  }
+
+  /* The reduced-motion rule must not delay the status margin until after focus scrolls. */
+  [data-copy-status] {
+    transition-property: none;
+  }
+
+  [data-copy-fallback] {
+    margin-top: 0.5rem;
+    scroll-margin-bottom: 0.5rem;
   }
 
   .contact__form {
