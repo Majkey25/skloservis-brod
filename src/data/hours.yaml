@@ -21,6 +21,11 @@ weekly:
     slots: []
     note_cs: Zavřeno
     note_en: Closed
-exceptions: []
+exceptions:
+  - from: 2026-12-14
+    to: 2027-01-10
+    slots: []
+    note_cs: Zavřeno. Otevíráme v pondělí 11. ledna 2027 v 8:00.
+    note_en: Closed. We reopen on Monday 11 January 2027 at 8 am.
 note_cs: V pátek probíhají montáže. Pro individuální domluvu nám prosím zavolejte nebo napište e-mail.
 note_en: Fridays are reserved for installation work. Please call or email us to make individual arrangements.

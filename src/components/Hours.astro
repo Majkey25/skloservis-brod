@@ -60,11 +60,11 @@ const formatDate = (date: string) =>
     )}
     {note(hours) && <p class="hours-general-note">{note(hours)}</p>}
     {hours.exceptions.length > 0 && (
-      <div class="hours-exceptions">
+      <div class="hours-exceptions" data-nosnippet>
         <h3>{cs ? 'Změny pro uvedené termíny' : 'Changes for the dates shown'}</h3>
         <ul>
           {hours.exceptions.map((row) => (
-            <li>
+            <li data-until={row.to}>
               <p class="hours-dates">
                 <time datetime={row.from}>{formatDate(row.from)}</time>
                 {row.from !== row.to && (
@@ -128,6 +128,13 @@ const formatDate = (date: string) =>
       const cs = this.dataset.lang === 'cs';
       const now = new Date();
       const current = scheduleAt(this.hours, now);
+      const exceptions = this.querySelector<HTMLElement>('.hours-exceptions');
+      if (exceptions) {
+        exceptions.querySelectorAll<HTMLElement>('[data-until]').forEach((item) => {
+          item.hidden = item.dataset.until! < current.date;
+        });
+        exceptions.hidden = !exceptions.querySelector('[data-until]:not([hidden])');
+      }
       // Highlight the weekly row only; exceptions and holidays replace the regular day.
       const today = current.source === 'weekly' ? current.day : '';
       this.querySelectorAll<HTMLElement>('[data-day]').forEach((element) =>
