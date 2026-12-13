@@ -256,12 +256,16 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .home-hero__media {
+      --hero-start: translate(-4%, 1.5%) scale(1.18);
+    }
+
     :global(html[data-entry='pending']) .home-hero__media :global(img) {
-      transform: scale(1.045);
+      transform: var(--hero-start);
     }
 
     :global(html[data-entry='play']) .home-hero__media :global(img) {
-      animation: home-hero-settle 880ms var(--ease);
+      animation: home-hero-settle 1450ms cubic-bezier(0.22, 0.65, 0.22, 1);
     }
 
     :global(html[data-entry='play']) .home-hero__media::after {
@@ -270,27 +274,30 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
       inset: 0;
       pointer-events: none;
       background: linear-gradient(
-        110deg,
-        transparent 34%,
-        rgb(255 255 255 / 27%) 50%,
-        transparent 58%
+        112deg,
+        transparent 22%,
+        rgb(255 255 255 / 38%) 45%,
+        rgb(255 255 255 / 60%) 46%,
+        transparent 46.5% 49%,
+        rgb(255 255 255 / 28%) 49.5%,
+        transparent 63%
       );
-      animation: home-hero-reflection 840ms var(--ease) both;
+      animation: home-hero-reflection 1200ms 80ms cubic-bezier(0.35, 0, 0.25, 1) both;
     }
   }
 
   @keyframes home-hero-reflection {
     from {
-      transform: translateX(-80%);
+      transform: translateX(-85%);
     }
     to {
-      transform: translateX(90%);
+      transform: translateX(100%);
     }
   }
 
   @keyframes home-hero-settle {
     from {
-      transform: scale(1.045);
+      transform: var(--hero-start);
     }
   }
 
