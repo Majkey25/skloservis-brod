@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/wordpress-logo.png';
 import { getAbout, getContact, getGallery, getServices, getSettings } from '../content';
 import { pageUrl, type Language, type ServiceSlug } from '../lib/urls';
 import { homePhoto } from '../lib/gallery';
@@ -17,12 +19,13 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const [settings, services, gallery, about, contact] = await Promise.all([
+const [settings, services, gallery, about, contact, monogram] = await Promise.all([
   getSettings(),
   getServices(),
   getGallery(),
   getAbout(),
   getContact(),
+  getImage({ src: logo, format: 'webp' }),
 ]);
 const url = (page: Parameters<typeof pageUrl>[0]) => pageUrl(page, lang, import.meta.env.BASE_URL);
 const labels = {
@@ -89,7 +92,7 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
     </p>
   </div>
   {hero && (
-    <div class="home-hero__media">
+    <div class="home-hero__media" style={{ '--hero-mark': `url("${monogram.src}")` }}>
       <ProjectPhoto
         photo={hero}
         lang={lang}
@@ -256,41 +259,33 @@ const paragraphs = about[`body_${lang}`].trim().split(/\n\s*\n/);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :global(html[data-entry='pending']) .home-hero__media :global(img) {
-      transform: scale(1.045);
-    }
-
-    :global(html[data-entry='play']) .home-hero__media :global(img) {
-      animation: home-hero-settle 880ms var(--ease);
-    }
-
-    :global(html[data-entry='play']) .home-hero__media::after {
+    :global(html[data-entry]) .home-hero__media::after {
       content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(
-        110deg,
-        transparent 34%,
-        rgb(255 255 255 / 27%) 50%,
-        transparent 58%
-      );
-      animation: home-hero-reflection 840ms var(--ease) both;
+      background: rgb(238 250 253 / 49%) var(--hero-mark) center / min(24%, 11rem) auto no-repeat;
+      backdrop-filter: blur(var(--frost));
+    }
+
+    :global(html[data-entry='play']) .home-hero__media::after {
+      animation: home-hero-glass 1500ms 180ms cubic-bezier(0.35, 0, 0.25, 1) both;
     }
   }
 
-  @keyframes home-hero-reflection {
+  /* Equal travel and clipping keep the mark centered. Leave its full 24% until it fades. */
+  @keyframes home-hero-glass {
     from {
-      transform: translateX(-80%);
+      transform: translateX(0);
+      clip-path: inset(0);
+    }
+    45% {
+      opacity: 1;
     }
     to {
-      transform: translateX(90%);
-    }
-  }
-
-  @keyframes home-hero-settle {
-    from {
-      transform: scale(1.045);
+      transform: translateX(-38%);
+      clip-path: inset(0 38% 0 0);
+      opacity: 0;
     }
   }
 
