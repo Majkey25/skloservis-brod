@@ -814,6 +814,10 @@ const products = {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.5rem;
     }
+    /* A classic scrollbar takes space from the brand without changing the viewport breakpoint. */
+    :global(html[data-theme]) .header-inner:has(.notice-toggle:not([data-level=''])) .brand {
+      container: notice-brand / inline-size;
+    }
     .brand-name {
       font-size: 1rem;
     }
@@ -833,23 +837,28 @@ const products = {
       min-width: 34px;
     }
   }
-  @media (max-width: 383px) {
-    :global(html[data-theme]) .header-inner:has(.notice-toggle:not([data-level=''])) .brand-name {
-      position: absolute;
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-    }
-    :global(html[data-theme]) .header-inner:has(.notice-toggle:not([data-level=''])) .brand-logo {
-      display: block;
-    }
-  }
   @media (max-width: 349px) {
     .brand-logo {
       display: none;
     }
     .brand-name {
       font-size: var(--step--1);
+    }
+  }
+  @container notice-brand (max-width: 9.5rem) {
+    .brand-name {
+      font-size: var(--step--1);
+    }
+  }
+  @container notice-brand (max-width: 8.25rem) {
+    .brand-name {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+    }
+    .brand-logo {
+      display: block;
     }
   }
 </style>
