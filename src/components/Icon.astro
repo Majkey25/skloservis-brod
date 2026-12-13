@@ -209,10 +209,7 @@ const parts: readonly string[] = typeof shape === 'string' ? [shape] : shape;
     transform: translateY(-5px) rotate(-45deg);
   }
 
-  /* Control icons answer their control while the icon box stays put: the envelope flap lifts, the
-     copied sheet fans out, the external arrow leaves its box, the paper plane noses up, the handset
-     tilts, the pin hops, the close cross turns and the turn arrows spin. Strokes keep their width,
-     and every change is a transition rather than a ring or loop, so a quick pass reverses smoothly. */
+  /* Rotate these strokes around their own centers without moving the control. */
   [data-icon='send'] path,
   [data-icon='phone'] path,
   [data-icon='close'] path {
@@ -225,6 +222,27 @@ const parts: readonly string[] = typeof shape === 'string' ? [shape] : shape;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    [data-icon='bell'] {
+      transform-origin: 50% 12%;
+    }
+
+    :global(button:is(:focus-visible, :active)) [data-icon='bell'],
+    :global(business-notices:defined section:not([inert])) [data-icon='bell'] {
+      animation: ring 360ms ease-in-out;
+    }
+
+    @keyframes ring {
+      20% {
+        transform: rotate(-16deg);
+      }
+      48% {
+        transform: rotate(11deg);
+      }
+      75% {
+        transform: rotate(-5deg);
+      }
+    }
+
     :global(:is(a, button):is(:focus-visible, :active)) [data-icon='image'] path:nth-child(2) {
       transform: translateY(-1px);
     }
@@ -253,7 +271,7 @@ const parts: readonly string[] = typeof shape === 'string' ? [shape] : shape;
     }
 
     :global(button:is(:focus-visible, :active)) [data-icon='close'] path {
-      transform: rotate(90deg);
+      transform: var(--close-transform, rotate(90deg));
     }
 
     :global(button:is(:focus-visible, :active)) [data-icon='send'] path {
@@ -266,6 +284,10 @@ const parts: readonly string[] = typeof shape === 'string' ? [shape] : shape;
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :global(button:hover) [data-icon='bell'] {
+      animation: ring 360ms ease-in-out;
+    }
+
     :global(:is(a, button):hover) [data-icon='image'] path:nth-child(2) {
       transform: translateY(-1px);
     }
@@ -292,7 +314,7 @@ const parts: readonly string[] = typeof shape === 'string' ? [shape] : shape;
     }
 
     :global(button:hover) [data-icon='close'] path {
-      transform: rotate(90deg);
+      transform: var(--close-transform, rotate(90deg));
     }
 
     :global(button:not(:disabled):hover) [data-icon='send'] path {
