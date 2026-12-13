@@ -665,40 +665,57 @@ content:
     list: true
     fields:
       - name: enabled
-        label: Zobrazovat
+        label: Zobrazit oznámení na webu
+        description: Po zveřejnění se zpráva ukáže ve zvoleném období. Otevírací dobu upravte zvlášť.
         type: boolean
         required: true
         default: false
       - name: level
-        label: Závažnost (info / upozornění / varování)
+        label: Typ oznámení
         type: select
         required: true
         default: info
         options:
           values:
-            - info
-            - attention
-            - warning
+            - { value: info, label: Informace (modrá) }
+            - { value: attention, label: Upozornění (jantarová) }
+            - { value: warning, label: Varování (červená) }
       - name: from
-        label: Od (včetně, prázdné = bez počátku)
+        label: Zobrazit od
+        description: První den zobrazení v českém čase. Pro okamžité zobrazení nechte prázdné.
         type: date
         default: ''
         options:
           time: false
           format: yyyy-MM-dd
       - name: to
-        label: Do (včetně, prázdné = bez konce)
+        label: Zobrazit do
+        description: Poslední den zobrazení včetně. Bez data zůstane oznámení aktivní, dokud ho nevypnete.
         type: date
         default: ''
         options:
           time: false
           format: yyyy-MM-dd
+      - name: title_cs
+        label: Český nadpis
+        type: string
+        description: Například „Vánoční dovolená“. Bez nadpisu se použije typ oznámení.
+        options:
+          maxlength: 60
       - name: text_cs
-        label: Text oznámení — česky
+        label: Česká zpráva
+        description: Začněte tím nejdůležitějším. Uveďte i termín, data zobrazení se do zprávy nedoplňují.
         type: text
         required: true
+      - name: title_en
+        label: Anglický nadpis
+        type: string
+        description: Například „Holiday closure“. Bez nadpisu se použije typ oznámení v angličtině.
+        options:
+          maxlength: 60
       - name: text_en
-        label: Text oznámení — anglicky
+        label: Anglická zpráva
+        description: Uveďte stejnou informaci i termín jako v české zprávě.
         type: text
         required: true
   - name: services

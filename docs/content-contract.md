@@ -111,8 +111,10 @@ slot and exception lists normalize to `[]`. Booleans are actual booleans.
   weekly row for that day, including notes and slots. When `holidays_closed` is true,
   Czech public holidays, including calculated Good Friday and Easter Monday, are closed.
   Explicit dated exceptions take precedence over holiday closure, then weekly hours apply.
-- `banners.yaml`: ordered list of `{enabled, level, from?, to?, text_cs, text_en}`.
+- `banners.yaml`: ordered list of `{enabled, level, from?, to?, title_cs?, title_en?, text_cs, text_en}`.
   `level` is `info | attention | warning`; text is required in both languages.
+  Optional headings allow up to 60 characters each. A blank heading uses the localized
+  level name. Display dates are separate from the event dates in the message.
   Optional date bounds are inclusive, validated real dates, and must not be reversed.
   Blank bounds are unbounded. Both absent means permanent until disabled. Notices may
   overlap and do **not** change opening hours.

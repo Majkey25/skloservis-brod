@@ -229,7 +229,7 @@ const galleryFilterStyles =
     <a class="skip-link" href="#main">
       {lang === 'cs' ? 'Přeskočit na obsah' : 'Skip to content'}
     </a>
-    <Header lang={lang} page={page} />
+    <Header lang={lang} page={page} hasEnabledNotices={hasEnabledNotices} />
     {hasEnabledNotices && <Notices lang={lang} />}
     <main id="main" tabindex="-1">
       <slot />

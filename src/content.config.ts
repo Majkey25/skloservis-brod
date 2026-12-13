@@ -233,6 +233,8 @@ export const createSchemas = <T extends z.ZodType>(image: T) => {
       level: z.enum(['info', 'attention', 'warning']),
       from: optional(date),
       to: optional(date),
+      title_cs: optional(text.max(60)),
+      title_en: optional(text.max(60)),
       text_cs: text,
       text_en: text,
     })

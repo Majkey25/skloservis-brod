@@ -115,15 +115,25 @@ test('hours reject missing or duplicate days, invalid/overnight/overlapping slot
   });
 });
 
-test('CMS blank optional dates normalize, notice dates/ranges and missing translations fail', () => {
+test('notices allow optional localized headings and dates but require valid schedules and messages', () => {
   const notice = { enabled: true, level: 'info', text_cs: 'Zpráva', text_en: 'Notice' };
-  const parsed = schemas.banner.parse({ ...notice, from: '', to: null });
+  const parsed = schemas.banner.parse({
+    ...notice,
+    from: '',
+    to: null,
+    title_cs: ' Dovolená ',
+    title_en: '',
+  });
+  assert.equal(parsed.title_cs, 'Dovolená');
+  assert.equal(parsed.title_en, undefined);
   assert.equal(parsed.from, undefined);
   assert.equal(parsed.to, undefined);
   for (const patch of [
     { from: '2026-02-29' },
     { from: '2027-01-02', to: '2027-01-01' },
     { level: 'urgent' },
+    { title_cs: 'x'.repeat(61) },
+    { title_en: 'x'.repeat(61) },
     { text_en: '' },
     { enabled: 'true' },
   ])
@@ -245,7 +255,7 @@ test('optional service search titles clear when empty and stay within 60 charact
   );
 });
 
-test('CMS service details and search titles match the optional bounded content contract', async () => {
+const cmsFields = async (section: string) => {
   const cms = z
     .object({
       content: z.array(
@@ -260,7 +270,32 @@ test('CMS service details and search titles match the optional bounded content c
         schema: CORE_SCHEMA,
       }),
     );
-  const serviceFields = cms.content.find(({ name }) => name === 'services')?.fields ?? [];
+  return cms.content.find(({ name }) => name === section)?.fields ?? [];
+};
+
+test('CMS notice options store valid levels and keep both messages required', async () => {
+  const fields = await cmsFields('banners');
+  const level = fields.find(({ name }) => name === 'level');
+  const { values } = z
+    .object({ values: z.array(z.object({ value: z.string(), label: z.string().min(1) })) })
+    .parse(level?.options);
+  assert.deepEqual(
+    values.map(({ value }) => value),
+    ['info', 'attention', 'warning'],
+  );
+  for (const lang of ['cs', 'en']) {
+    const title = fields.find(({ name }) => name === `title_${lang}`);
+    assert.equal(title?.type, 'string');
+    assert.notEqual(title?.required, true);
+    assert.deepEqual(title?.options, { maxlength: 60 });
+    const message = fields.find(({ name }) => name === `text_${lang}`);
+    assert.equal(message?.type, 'text');
+    assert.equal(message?.required, true);
+  }
+});
+
+test('CMS service details and search titles match the optional bounded content contract', async () => {
+  const serviceFields = await cmsFields('services');
   for (const name of ['seo_title_cs', 'seo_title_en']) {
     const field = serviceFields.find((row) => row.name === name);
     assert.equal(field?.type, 'string');

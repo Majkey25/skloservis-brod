@@ -9,8 +9,9 @@ import ContactLink from './ContactLink.astro';
 interface Props {
   lang: Language;
   page: PageId;
+  hasEnabledNotices: boolean;
 }
-const { lang, page } = Astro.props;
+const { lang, page, hasEnabledNotices } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const [contact, services] = await Promise.all([getContact(), getServices()]);
 const nav = [
@@ -98,6 +99,19 @@ const products = {
           ),
         )}
       </nav>
+      {hasEnabledNotices && (
+        <button
+          class="notice-toggle"
+          type="button"
+          hidden
+          aria-controls="notices"
+          aria-expanded="false"
+          aria-label={lang === 'cs' ? 'Oznámení' : 'Notices'}
+          title={lang === 'cs' ? 'Oznámení' : 'Notices'}
+        >
+          <Icon name="bell" />
+        </button>
+      )}
       <button
         class="theme-toggle"
         data-theme-toggle
@@ -586,6 +600,7 @@ const products = {
     text-decoration: underline;
     text-underline-offset: 0.55rem;
   }
+  .notice-toggle,
   .theme-toggle {
     display: grid;
     place-items: center;
@@ -597,6 +612,38 @@ const products = {
     border-radius: 50%;
     background: transparent;
     color: var(--text);
+  }
+  .notice-toggle {
+    transition: background var(--dur-fast) var(--ease);
+  }
+  .notice-toggle[hidden] {
+    display: none;
+  }
+  /* Reserve the bell space until the local schedule has been evaluated. */
+  :global(html[data-theme]) .notice-toggle[hidden]:not([data-level]) {
+    display: grid;
+    visibility: hidden;
+  }
+  .notice-toggle:is(:hover, :focus-visible, [aria-expanded='true']) {
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .notice-toggle::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .notice-toggle[data-level='attention']::after {
+    background: var(--attention-line);
+  }
+  .notice-toggle[data-level='warning']::after {
+    background: var(--warning-line);
   }
   /* A soft disc grows behind the theme icon while the visible icon turns a little. */
   .theme-toggle::before {
@@ -774,7 +821,7 @@ const products = {
       gap: 0.5rem;
     }
   }
-  @media (max-width: 389px) {
+  @media (max-width: 440px) {
     .brand,
     .header-inner {
       gap: 0.25rem;
@@ -784,6 +831,17 @@ const products = {
     }
     .language-nav__item {
       min-width: 34px;
+    }
+  }
+  @media (max-width: 383px) {
+    :global(html[data-theme]) .header-inner:has(.notice-toggle:not([data-level=''])) .brand-name {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+    }
+    :global(html[data-theme]) .header-inner:has(.notice-toggle:not([data-level=''])) .brand-logo {
+      display: block;
     }
   }
   @media (max-width: 349px) {

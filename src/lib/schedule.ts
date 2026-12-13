@@ -31,6 +31,8 @@ export interface Notice {
   level: 'info' | 'attention' | 'warning';
   from?: string;
   to?: string;
+  title_cs?: string;
+  title_en?: string;
   text_cs: string;
   text_en: string;
 }
