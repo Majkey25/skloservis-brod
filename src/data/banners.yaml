@@ -1,6 +1,6 @@
-- enabled: false
+- enabled: true
   level: attention
-  from: 2026-10-26
-  to: 2026-10-30
-  text_cs: Z důvodu svátků bude skloservis-brod zavřený.
-  text_en: Due to vacation skloservis-brod will be closed.
+  from: 2026-12-14
+  to: 2027-01-10
+  text_cs: Od 14. prosince máme zavřeno. Těšíme se na vás v pondělí 11. ledna 2027 od 8 hodin. Děkujeme vám za přízeň a přejeme krásné svátky a hodně zdraví do nového roku!
+  text_en: We’re closed from 14 December. We look forward to seeing you again on Monday 11 January 2027 from 8 am. Thank you for your support. We wish you a happy holiday season and good health in the new year!

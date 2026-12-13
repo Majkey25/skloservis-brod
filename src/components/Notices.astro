@@ -27,15 +27,17 @@ const formatDate = (date: string) =>
   <section
     class="notices wrap"
     data-notices-section
+    data-nosnippet
     hidden={!notices.some((notice) => notice.enabled)}
     aria-label={cs ? 'Oznámení' : 'Notices'}
   >
-    <h2 data-notices-heading>{cs ? 'Oznámení a jejich platnost' : 'Notices and their dates'}</h2>
-    <p class="notices-intro" data-notices-fallback>
-      {cs
-        ? 'Zprávy platí pouze v uvedených termínech, včetně prvního a posledního dne. Časové pásmo: Praha.'
-        : 'Messages apply only within the dates shown, including the first and last day. Time zone: Prague.'}
-    </p>
+    <noscript>
+      <p class="notices-intro">
+        {cs
+          ? 'Oznámení platí v uvedených dnech včetně obou krajních dat podle pražského času.'
+          : 'Notices apply on the dates shown, including the first and last day, in Prague time.'}
+      </p>
+    </noscript>
     <ul>
       {ordered.map(({ notice, index }) => (
         <li data-notice-index={index} data-level={notice.level} hidden={!notice.enabled}>
@@ -63,7 +65,24 @@ const formatDate = (date: string) =>
       ))}
     </ul>
   </section>
-  <p class="sr-only" data-notices-status role="status" aria-atomic="true"></p>
+  <div class="sr-only" data-nosnippet data-notices-status role="status" aria-atomic="true"></div>
+  <script is:inline>
+    // Hide out-of-date notices before the page below is painted. The module handles clock changes.
+    (() => {
+      const root = document.currentScript.parentElement;
+      const date = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(
+        new Date(),
+      );
+      const notices = JSON.parse(root.dataset.notices);
+      for (const item of root.querySelectorAll('[data-notice-index]:not([hidden])')) {
+        const { from, to } = notices[item.dataset.noticeIndex];
+        item.hidden = Boolean((from && date < from) || (to && date > to));
+      }
+      root.querySelector('[data-notices-section]').hidden = !root.querySelector(
+        '[data-notice-index]:not([hidden])',
+      );
+    })();
+  </script>
 </business-notices>
 
 <script>
@@ -107,8 +126,6 @@ const formatDate = (date: string) =>
     private update() {
       const active = activeNotices(this.notices, new Date());
       const section = this.querySelector<HTMLElement>('[data-notices-section]');
-      const heading = this.querySelector<HTMLElement>('[data-notices-heading]');
-      const fallback = this.querySelector<HTMLElement>('[data-notices-fallback]');
       const status = this.querySelector<HTMLElement>('[data-notices-status]');
       const cs = this.dataset.lang === 'cs';
       this.querySelectorAll<HTMLElement>('[data-notice-index]').forEach((element) => {
@@ -116,8 +133,6 @@ const formatDate = (date: string) =>
         element.hidden = !notice || !active.includes(notice);
       });
       if (section) section.hidden = active.length === 0;
-      if (heading) heading.textContent = cs ? 'Aktuální oznámení' : 'Current notices';
-      if (fallback) fallback.hidden = true;
       const announcement =
         active.map((notice) => notice[cs ? 'text_cs' : 'text_en']).join(' ') ||
         (cs ? 'Žádná aktuální oznámení.' : 'No current notices.');
@@ -140,11 +155,7 @@ const formatDate = (date: string) =>
     display: none !important;
   }
   .notices {
-    padding-block: 1.25rem;
-  }
-  h2 {
-    margin: 0 0 0.75rem;
-    font-size: 1.25rem;
+    padding-block: 0.875rem;
   }
   .notices-intro {
     color: var(--muted, #52666f);
@@ -158,7 +169,7 @@ const formatDate = (date: string) =>
     gap: 0.75rem;
   }
   li {
-    padding: 1rem 1.25rem;
+    padding: 0.75rem 1rem;
     background: var(--surface, #edf7fa);
     border-left: 4px solid var(--accent);
     overflow-wrap: anywhere;
@@ -175,7 +186,8 @@ const formatDate = (date: string) =>
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.3rem 1rem;
+    gap: 0.125rem 0.75rem;
+    font-size: 0.95rem;
     margin: 0;
   }
   .notice-dates {
@@ -183,7 +195,10 @@ const formatDate = (date: string) =>
     font-size: 0.9rem;
   }
   .notice-text {
-    margin: 0.5rem 0 0;
+    max-width: 100ch;
+    margin: 0.25rem 0 0;
+    line-height: 1.45;
+    text-wrap: pretty;
     white-space: pre-line;
   }
 </style>

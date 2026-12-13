@@ -2,16 +2,16 @@
 # Experience describes glassworking tradition, not the incorporation of the current company.
 title_cs: O společnosti
 title_en: About us
-lead_cs: Sklo pro váš prostor, od návrhu po montáž.
-lead_en: Glass for your space, from planning to installation.
+lead_cs: Sklo řežeme a opracováváme v Uherském Brodě.
+lead_en: We cut and finish glass in our Uherský Brod workshop.
 body_cs: |
-  SKLOSERVIS-BROD s.r.o. v Uherském Brodě nabízí české skleněné dveře, skleněná zábradlí, obklady a zástěny, sprchové kouty i sklenářské práce podle individuálních potřeb zákazníků. Poskytujeme komplexní služby od návrhu řešení přes zaměření a výrobu skleněných výrobků až po montáž a servis. Naše služby zajišťujeme pro Uherský Brod, celý Zlínský kraj i další kraje.
+  V dílně na Prakšické 281 vám připravíme i jedinou skleněnou polici nebo zrcadlo. U police nás zajímá, na čem bude ležet. U zrcadla nám řekněte, kam ho chcete pověsit a jaký má mít tvar.
 
-  I přes bohaté zkušenosti stojíme o nové výzvy a chceme společně se zákazníky objevovat nová řešení pro jejich interiéry a exteriéry. Sklo je moderním prvkem domácností i firemních prostor. Představíme vám ho nejen jako luxusní, ale také funkční a praktickou součást každodenního života.
+  Dveře, sprchové kouty, obklady i zábradlí zaměříme přímo u vás. Zajistíme výrobu, montáž i následný servis. Z Uherského Brodu jezdíme po celém Zlínském kraji i do dalších krajů.
 body_en: |
-  Based in Uherský Brod, SKLOSERVIS-BROD s.r.o. offers Czech-made glass doors, railings, splashbacks and screens, shower enclosures and glassworking tailored to each customer's needs. Our service covers planning, measuring and manufacture through to installation and servicing. We serve Uherský Brod, the whole Zlín Region and other regions.
+  You can order a single glass shelf or mirror from our workshop at Prakšická 281. For a shelf, tell us how it will be supported. For a mirror, let us know where it will hang and what shape you have in mind.
 
-  With extensive experience behind us, we still welcome new challenges and enjoy exploring new solutions for interiors and exteriors with our customers. Glass brings a modern touch to homes and business premises. We will help you make it a practical and functional part of everyday life, as well as an elegant one.
+  For doors, shower enclosures, splashbacks and railings, we come to you to take measurements. We make and install the glass and provide aftercare throughout the Zlín Region and beyond.
 experience_years: 40
 metrics_title_cs: Náš rok v číslech
 metrics_title_en: Our year in numbers
@@ -32,8 +32,8 @@ service_groups:
   - id: processing
     title_cs: Kompletní úpravy skla a zasklívání
     title_en: Glass processing and glazing
-    summary_cs: Provádíme veškeré úpravy a opracování skla a skleněných výrobků včetně zasklívání a montáže na míru.
-    summary_en: We process and finish glass and glass products, including made-to-measure glazing and installation.
+    summary_cs: Sklo nařežeme, vyvrtáme otvory a zabrousíme hrany. Zasklíváme také nové i stávající otvory.
+    summary_en: We cut glass to size, drill holes and grind the edges. We also glaze new and existing openings.
     text_cs: Řezání, vrtání, pískování, broušení a další úpravy skla. Zasklíváme nové i stávající otvory podle zadání. K poptávce zrcadla na míru uveďte přibližnou šířku, výšku, umístění a požadovaný tvar, třeba zaoblené rohy.
     text_en: Cutting, drilling, sandblasting, grinding and other glass finishing. We glaze new and existing openings to suit your needs. For a made-to-measure mirror, tell us the approximate width and height, where it will go and the shape you want, such as rounded corners.
     link: services
@@ -42,33 +42,33 @@ service_groups:
     title_en: Glass door manufacture and installation
     summary_cs: Vyrábíme skleněné dveře do interiéru i exteriéru, včetně povrchových úprav a montáže.
     summary_en: We manufacture glass doors for interiors and exteriors, including surface finishes and installation.
-    text_cs: Každé skleněné dveře jsou vyrobeny na míru pro konkrétní prostor, tvoří opravdový originál a moderní součást interiéru i exteriéru.
-    text_en: Each glass door is made to measure for its space, creating an individual, modern feature for interiors and exteriors.
+    text_cs: Mohou se dveře otevřít do místnosti, nebo by překážely nábytku? Pokud je vedle otvoru volná stěna, může se podél ní odsouvat posuvné křídlo.
+    text_en: Would a door opening into the room hit the furniture? If the wall beside the opening is clear, a sliding door can run along it.
     link: sklenene-dvere
   - id: showers
     title_cs: Skleněné sprchové kouty a obklady
     title_en: Glass shower enclosures and splashbacks
-    summary_cs: Vyrábíme skleněné obklady a zástěny nejen do koupelny a kuchyně. Včetně montáže a servisu.
-    summary_en: We manufacture glass splashbacks and screens for bathrooms, kitchens and other spaces, with installation and servicing.
-    text_cs: Kompletní dodávka a instalace sprchových koutů, koupelnových zástěn a skleněných obkladů nejen do koupelny.
-    text_en: Complete supply and installation of shower enclosures, bathroom screens and glass wall coverings for bathrooms and beyond.
+    summary_cs: Do koupelen montujeme sprchové kouty a zástěny, do kuchyní lakované skleněné obklady.
+    summary_en: We fit shower enclosures and screens in bathrooms and painted glass splashbacks in kitchens.
+    text_cs: U sprchového koutu nás zajímá, kolik místa zbývá na otevření dveří. U obkladu za kuchyňskou linku nám pomůže fotka, na které jsou vidět i zásuvky.
+    text_en: For a shower enclosure, tell us how much room the door has to open. For a kitchen splashback, a photo showing the sockets above the worktop helps us plan the cut-outs.
     link: skleneny-sprchovy-kout
   - id: structures
     title_cs: Skleněné zábradlí, stěny a markýzy
     title_en: Glass railings, partitions and canopies
-    summary_cs: Skleněné zábradlí a stěny jsou součástí moderního designu. Zajišťujeme také montáž a servis.
-    summary_en: Glass railings and partitions bring a modern design to your space. We also provide installation and servicing.
+    summary_cs: Na schodiště a balkony montujeme zábradlí z lepeného bezpečnostního skla. Vyrábíme také příčky a stříšky nad vchody.
+    summary_en: We fit laminated safety glass railings to staircases and balconies. We also make partitions and entrance canopies.
     text_cs: Zaměření, výroba a montáž skleněných stěn, příček, zábradlí, markýz a dalších stavebních prvků pro interiéry i exteriéry.
     text_en: Measuring, manufacture and installation of glass walls, partitions, railings, canopies and other architectural features for interiors and exteriors.
     link: sklenene-zabradli
-special_glass_title_cs: Speciální skla pro vaše řešení
-special_glass_title_en: Specialist glass for your project
+special_glass_title_cs: Speciální skla
+special_glass_title_en: Specialist glass
 special_glass_text_cs: K našim sklenářským pracím patří také bezpečnostní skla, izolační dvojskla a trojskla různých optických a tepelných vlastností, neprůstřelná a protipožární skla. Vhodné provedení s vámi probereme podle konkrétního zadání.
 special_glass_text_en: Our range also includes safety and security glass, insulating double and triple glazing with different optical and thermal properties, bullet-resistant glass and fire-resistant glass. We will discuss a suitable specification for your particular project.
 consultation_title_cs: Návrh, kalkulace a zaměření zdarma
 consultation_title_en: Free planning, quotation and measuring
-consultation_text_cs: Máte-li zájem o sklenářské práce, kontaktujte nás s nezávaznou poptávkou. Na základě vaší představy vám předložíme návrh řešení, vypracujeme podrobnou cenovou kalkulaci a poskytneme odborné poradenství. Tyto služby jsou zdarma, včetně zaměření prostoru před realizací zakázky. Po doladění zadání vyrobíme skleněné výrobky na míru, v dohodnutém termínu je dopravíme a namontujeme.
-consultation_text_en: Contact us with a no-obligation enquiry about your glass project. Based on your ideas, we will propose a solution, prepare a detailed quotation and provide expert advice. These services are free, including measuring the space before the project begins. Once the details are agreed, we manufacture your glass to measure, deliver it at the agreed time and install it.
+consultation_text_cs: Pro první nabídku stačí přibližné rozměry a místo montáže. S výběrem skla vám poradíme, prostor přesně zaměříme a připravíme podrobnou kalkulaci. Za návrh, poradenství ani zaměření neplatíte. Po odsouhlasení zakázky sklo vyrobíme, přivezeme a namontujeme v dohodnutém termínu.
+consultation_text_en: For an initial quote, send us approximate dimensions and the installation address. We’ll help you choose the glass, take precise measurements and prepare a detailed quote. Design, advice and measuring are free. Once you approve the order, we’ll make, deliver and install the glass on the agreed date.
 reputation:
   source: Firmy.cz / Mapy.com
   url: https://www.firmy.cz/detail/13749142-skloservis-brod-uhersky-brod.html

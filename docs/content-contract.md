@@ -202,7 +202,9 @@ The owner confirmed on 2026-10-19 that Monday–Thursday visiting hours are
 the split intervals still close the workshop from 11:30 to 12:30 each day.
 Friday remains “Realizace montáží”. The owner also confirmed Saturday, Sunday
 and Czech public holidays closed, with phone/email available for arrangements.
-These seed weekend rows are confirmed (`assumed: false`). No dated exception has been supplied.
+These seed weekend rows are confirmed (`assumed: false`). The owner confirmed a closure
+from 14 December 2026 through 10 January 2027, reopening Monday 11 January at 08:00.
+The browser hides expired exceptions. Without JavaScript the date ranges remain visible.
 Broad offerings follow pages 1388/1390 and product pages 1898/1942/1955/1971/1980/1990/
 2003/2017. The owner confirmed on 2026-10-18 that the original business copy remains
 substantially current, including coverage of the Zlín Region and other regions,
