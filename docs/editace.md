@@ -14,11 +14,13 @@ Volba „O českých svátcích zavřeno“ automaticky zahrnuje i pohyblivý Ve
 
 Výjimka pro dovolenou nebo svátek nahrazuje běžnou otevírací dobu i poznámky ve vybraném období. Vyplňte obě data jako `RRRR-MM-DD`; první i poslední den do období patří. Prázdné intervaly znamenají, že nejsou uvedené návštěvní hodiny. Pro dovolenou proto doplňte výslovnou poznámku o uzavření česky i anglicky. Období výjimek se nesmí překrývat ani společným krajním dnem. Poznámky k otevírací době vyplňujte vždy v obou jazycích.
 
-## Informační hlášky
+## Oznámení
 
-Přidejte oznámení, zapněte jeho zobrazování a vyberte závažnost `info`, `attention` nebo `warning`. Napište český i anglický text. Datum „od“ i „do“ zahrnuje celý uvedený den podle českého času.
+V části „Oznámení“ přidejte položku. Vyberte modrou informaci, jantarové upozornění nebo červené varování. Vyplňte zprávu česky i anglicky. V každém jazyce můžete zadat nadpis do 60 znaků. Když ho vynecháte, použije se název typu oznámení.
 
-Například dovolená od 20. do 27. prosince zahrnuje oba tyto dny. Samotná hláška nemění otevírací dobu. Pro zavřenou provozovnu doplňte také výjimku otevírací doby.
+„Zobrazit od“ a „Zobrazit do“ určují, kdy návštěvníci zprávu uvidí. Termín dovolené napište přímo do textu, aby se o ní mohli dozvědět i předem. Pokud znovu otevíráte 11. ledna, nastavte poslední den zobrazení na 10. ledna. Pro zavřenou provozovnu doplňte také výjimku otevírací doby.
+
+Zapněte „Zobrazit oznámení na webu“ a uložte změny. Po zveřejnění se aktivní zprávy ukážou nahoře uprostřed stránky. Návštěvník je může zavřít a znovu otevřít zvonkem v záhlaví.
 
 Prázdné datum „od“ nebo „do“ znamená neomezený začátek nebo konec. Bez obou dat platí zapnutá hláška trvale. Budoucí hlášky a výjimky se ukládají do veřejných dat stránky už při zveřejnění, nepoužívejte je pro neveřejné informace. Prohlížeč jejich platnost přepočítává podle pásma `Europe/Prague` při načtení, návratu na stránku a každých 30 sekund, když je stránka viditelná. Není potřeba každodenní nasazení. Bez JavaScriptu zůstávají dostupné rozpisy a zapnuté hlášky s uvedenými daty; aktuální stav se automaticky nefiltruje. Vyhodnocení závisí na správném čase zařízení návštěvníka.
 
