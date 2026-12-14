@@ -681,16 +681,21 @@ content:
             - { value: attention, label: Upozornění (jantarová) }
             - { value: warning, label: Varování (červená) }
       - name: from
-        label: Zobrazit od
-        description: První den zobrazení v českém čase. Pro okamžité zobrazení nechte prázdné.
+        label: Začátek platnosti
+        description: Například první den dovolené. Pro okamžité zobrazení nechte datum i předstih prázdné.
         type: date
         default: ''
         options:
           time: false
           format: yyyy-MM-dd
+      - name: days_before
+        label: Kolik dní předem zobrazit
+        description: Zadejte celé číslo. Při začátku 14. prosince a předstihu 5 dní se zpráva ukáže 9. prosince. Nula nebo prázdné pole znamená bez předstihu.
+        type: number
+        options: { min: 0 }
       - name: to
-        label: Zobrazit do
-        description: Poslední den zobrazení včetně. Bez data zůstane oznámení aktivní, dokud ho nevypnete.
+        label: Poslední den platnosti
+        description: Po tomto dni zpráva o půlnoci českého času sama zmizí. Bez data zůstane aktivní, dokud ji nevypnete.
         type: date
         default: ''
         options:

@@ -111,13 +111,18 @@ slot and exception lists normalize to `[]`. Booleans are actual booleans.
   weekly row for that day, including notes and slots. When `holidays_closed` is true,
   Czech public holidays, including calculated Good Friday and Easter Monday, are closed.
   Explicit dated exceptions take precedence over holiday closure, then weekly hours apply.
-- `banners.yaml`: ordered list of `{enabled, level, from?, to?, title_cs?, title_en?, text_cs, text_en}`.
+- `banners.yaml`: ordered list of `{enabled, level, from?, days_before?, to?, title_cs?, title_en?, text_cs, text_en}`.
   `level` is `info | attention | warning`; text is required in both languages.
   Optional headings allow up to 60 characters each. A blank heading uses the localized
   level name. Display dates are separate from the event dates in the message.
-  Optional date bounds are inclusive, validated real dates, and must not be reversed.
-  Blank bounds are unbounded. Both absent means permanent until disabled. Notices may
-  overlap and do **not** change opening hours.
+  Optional date bounds are inclusive, validated real dates and must be ordered before
+  applying any advance notice. Blank bounds are unbounded. Both absent means permanent
+  until disabled. `days_before` is a nonnegative integer. Missing, blank, null or zero
+  means no advance. A positive value requires `from`. The schema subtracts that many
+  calendar days from `from` and rejects dates before 0001-01-01. The resulting `Banner`
+  carries the first display day in `from` and the original `to`, without `days_before`.
+  The browser and static date labels use this same range. Notices may overlap and
+  do **not** change opening hours.
 - `services.yaml`: exactly eight entries, each `{slug, slug_en, title_cs, title_en,
 text_cs, text_en, details?, seo_title_cs?, seo_title_en?, seo_description_cs, seo_description_en, image?}`. Every established
   Czech slug must occur once; English must match its fixed pair below.

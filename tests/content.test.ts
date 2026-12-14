@@ -5,6 +5,7 @@ import { CORE_SCHEMA, load } from 'js-yaml';
 import { z } from 'astro/zod';
 import { createSchemas, yamlItems } from '../src/content.config.ts';
 import { GALLERY_CATEGORIES, isServiceCategory } from '../src/lib/gallery.ts';
+import { activeNotices } from '../src/lib/schedule.ts';
 
 const schemas = createSchemas(z.string().min(1));
 const read = async (name: string): Promise<unknown> =>
@@ -131,6 +132,12 @@ test('notices allow optional localized headings and dates but require valid sche
   for (const patch of [
     { from: '2026-02-29' },
     { from: '2027-01-02', to: '2027-01-01' },
+    { days_before: 5 },
+    { from: '2027-01-02', days_before: -1 },
+    { from: '2027-01-02', days_before: 0.5 },
+    { from: '2027-01-02', days_before: '5' },
+    { from: '0001-01-01', days_before: 1 },
+    { from: '2027-01-02', to: '2027-01-01', days_before: 5 },
     { level: 'urgent' },
     { title_cs: 'x'.repeat(61) },
     { title_en: 'x'.repeat(61) },
@@ -143,6 +150,35 @@ test('notices allow optional localized headings and dates but require valid sche
     { schema: CORE_SCHEMA },
   );
   assert.equal(schemas.banner.parse(unquoted).from, '2024-02-29');
+});
+
+test('advance notice starts on a Prague calendar day and expires after the original last day', () => {
+  const notice = {
+    enabled: true,
+    level: 'attention',
+    text_cs: 'Dovolená',
+    text_en: 'Holiday',
+    from: '2026-12-14',
+    to: '2027-01-10',
+  };
+  const scheduled = schemas.banner.parse({ ...notice, days_before: 5 });
+  const visible = (iso: string) => activeNotices([scheduled], new Date(iso)).length === 1;
+  assert.equal(visible('2026-12-08T22:59:59.999Z'), false);
+  assert.equal(visible('2026-12-08T23:00:00Z'), true);
+  assert.equal(visible('2027-01-10T22:59:59.999Z'), true);
+  assert.equal(visible('2027-01-10T23:00:00Z'), false);
+
+  for (const days_before of [0, '', null, undefined]) {
+    assert.equal(schemas.banner.parse({ ...notice, days_before }).from, notice.from);
+  }
+  for (const [from, days_before, expected] of [
+    ['2024-03-01', 1, '2024-02-29'],
+    ['2026-04-01', 4, '2026-03-28'],
+    ['2026-10-26', 2, '2026-10-24'],
+    ['2027-01-03', 10, '2026-12-24'],
+  ] as const) {
+    assert.equal(schemas.banner.parse({ ...notice, from, days_before }).from, expected);
+  }
 });
 
 test('stable route pairs, gallery categories, strict keys and YAML file shapes are enforced', async () => {
@@ -275,6 +311,10 @@ const cmsFields = async (section: string) => {
 
 test('CMS notice options store valid levels and keep both messages required', async () => {
   const fields = await cmsFields('banners');
+  const advance = fields.find(({ name }) => name === 'days_before');
+  assert.equal(advance?.type, 'number');
+  assert.notEqual(advance?.required, true);
+  assert.deepEqual(advance?.options, { min: 0 });
   const level = fields.find(({ name }) => name === 'level');
   const { values } = z
     .object({ values: z.array(z.object({ value: z.string(), label: z.string().min(1) })) })

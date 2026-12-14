@@ -18,11 +18,15 @@ Výjimka pro dovolenou nebo svátek nahrazuje běžnou otevírací dobu i pozná
 
 V části „Oznámení“ přidejte položku. Vyberte modrou informaci, jantarové upozornění nebo červené varování. Vyplňte zprávu česky i anglicky. V každém jazyce můžete zadat nadpis do 60 znaků. Když ho vynecháte, použije se název typu oznámení.
 
-„Zobrazit od“ a „Zobrazit do“ určují, kdy návštěvníci zprávu uvidí. Termín dovolené napište přímo do textu, aby se o ní mohli dozvědět i předem. Pokud znovu otevíráte 11. ledna, nastavte poslední den zobrazení na 10. ledna. Pro zavřenou provozovnu doplňte také výjimku otevírací doby.
+- **Začátek platnosti** je například první den dovolené. Pokud má být zpráva vidět hned po zveřejnění, nechte začátek i předstih prázdné.
+- **Kolik dní předem zobrazit** určuje předstih v celých kalendářních dnech. Pro předstih vyplňte i začátek platnosti. Nula nebo prázdné pole znamená zobrazení bez předstihu.
+- **Poslední den platnosti** je poslední den, kdy návštěvníci zprávu uvidí. O následující půlnoci českého času zpráva sama zmizí. Bez koncového data ji musíte vypnout ručně.
+
+Například pro dovolenou od 14. prosince 2026 do 10. ledna 2027 zadejte začátek `2026-12-14`, předstih `5` a konec `2027-01-10`. Zpráva se začne zobrazovat 9. prosince a zmizí 11. ledna v 00:00. Pokud už žádná další zpráva neplatí, zmizí i zvonek. Termín dovolené napište také do textu zprávy. Pro zavřenou provozovnu doplňte zvlášť výjimku otevírací doby.
 
 Zapněte „Zobrazit oznámení na webu“ a uložte změny. Po zveřejnění se aktivní zprávy ukážou nahoře uprostřed stránky. Návštěvník je může zavřít a znovu otevřít zvonkem v záhlaví.
 
-Prázdné datum „od“ nebo „do“ znamená neomezený začátek nebo konec. Bez obou dat platí zapnutá hláška trvale. Budoucí hlášky a výjimky se ukládají do veřejných dat stránky už při zveřejnění, nepoužívejte je pro neveřejné informace. Prohlížeč jejich platnost přepočítává podle pásma `Europe/Prague` při načtení, návratu na stránku a každých 30 sekund, když je stránka viditelná. Není potřeba každodenní nasazení. Bez JavaScriptu zůstávají dostupné rozpisy a zapnuté hlášky s uvedenými daty; aktuální stav se automaticky nefiltruje. Vyhodnocení závisí na správném čase zařízení návštěvníka.
+Budoucí oznámení a výjimky jsou součástí veřejných dat stránky už při zveřejnění. Nepoužívejte je pro neveřejné informace. Prohlížeč přepočítává platnost podle pásma `Europe/Prague` při načtení, návratu na stránku a každých 30 sekund, když je stránka viditelná. Není potřeba každodenní nasazení. Vyhodnocení závisí na správném čase zařízení návštěvníka. Bez JavaScriptu zůstávají dostupné rozpisy a zapnutá oznámení s daty zobrazení bez automatického filtrování.
 
 ## Galerie a obsah
 
