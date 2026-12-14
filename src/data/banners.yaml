@@ -1,7 +1,15 @@
 - enabled: true
   level: attention
+  from: 2026-12-14
+  days_before: 5
   to: 2027-01-10
   title_cs: Vánoční dovolená
+  text_cs: >-
+    Od 14. prosince do 10. ledna máme zavřeno. Těšíme se na vás opět v pondělí
+    11. ledna 2027 od 8 hodin. Děkujeme vám za přízeň a přejeme krásné svátky a
+    hodně zdraví do nového roku!
   title_en: Holiday closure
-  text_cs: Od 14. prosince do 10. ledna máme zavřeno. Těšíme se na vás opět v pondělí 11. ledna 2027 od 8 hodin. Děkujeme vám za přízeň a přejeme krásné svátky a hodně zdraví do nového roku!
-  text_en: We’re closed from 14 December through 10 January. We look forward to seeing you again on Monday 11 January 2027 from 8 am. Thank you for your support. We wish you a happy holiday season and good health in the new year!
+  text_en: >-
+    We’re closed from 14 December through 10 January. We look forward to seeing
+    you again on Monday 11 January 2027 from 8 am. Thank you for your support.
+    We wish you a happy holiday season and good health in the new year!
