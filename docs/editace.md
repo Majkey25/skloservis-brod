@@ -2,7 +2,7 @@
 
 Obsah se upravuje přes [Pages CMS](https://app.pagescms.org/). Přihlaste se účtem, který má přístup do repozitáře `Majkey25/skloservis-brod`, a vyberte větev `main`. Soubor `.pages.yml` určuje dostupné formuláře.
 
-Přihlášení, uložení změny a její zveřejnění byly ověřeny 18. října 2026. [Editor tohoto repozitáře](https://app.pagescms.org/majkey25/skloservis-brod/main/file/settings) vytvořil commit se změnou českého i anglického textu galerie; [navazující kontroly a nasazení](https://github.com/Majkey25/skloservis-brod/actions/runs/39081477798) uspěly a oba texty byly ověřeny na veřejném webu. WordPress k úpravám nového webu nepoužívejte.
+Přihlášení, uložení změny a její zveřejnění byly ověřeny 18. října 2026. [Editor tohoto repozitáře](https://app.pagescms.org/github/Majkey25/skloservis-brod/main) vytvořil commit se změnou českého i anglického textu galerie. [Navazující kontroly a nasazení](https://github.com/Majkey25/skloservis-brod/actions/runs/39081477798) uspěly a oba texty byly ověřeny na veřejném webu. WordPress k úpravám nového webu nepoužívejte.
 
 ## Otevírací doba
 
@@ -16,13 +16,17 @@ Výjimka pro dovolenou nebo svátek nahrazuje běžnou otevírací dobu i pozná
 
 ## Oznámení
 
-V části „Oznámení“ přidejte položku. Vyberte modrou informaci, jantarové upozornění nebo červené varování. Vyplňte zprávu česky i anglicky. V každém jazyce můžete zadat nadpis do 60 znaků. Když ho vynecháte, použije se název typu oznámení.
+V části [Oznámení](https://app.pagescms.org/github/Majkey25/skloservis-brod/main/file/banners) přidejte položku nebo upravte stávající. Vyberte modrou informaci, jantarové upozornění nebo červené varování. Vyplňte zprávu česky i anglicky. V každém jazyce můžete zadat nadpis do 60 znaků. Když ho vynecháte, použije se název typu oznámení.
 
-„Zobrazit od“ a „Zobrazit do“ určují, kdy návštěvníci zprávu uvidí. Termín dovolené napište přímo do textu, aby se o ní mohli dozvědět i předem. Pokud znovu otevíráte 11. ledna, nastavte poslední den zobrazení na 10. ledna. Pro zavřenou provozovnu doplňte také výjimku otevírací doby.
+- **Začátek platnosti** je například první den dovolené. Pokud má být zpráva vidět hned po zveřejnění, nechte začátek i předstih prázdné.
+- **Kolik dní předem zobrazit** určuje předstih v celých kalendářních dnech. Pro předstih vyplňte i začátek platnosti. Nula nebo prázdné pole znamená zobrazení bez předstihu.
+- **Poslední den platnosti** je poslední den, kdy návštěvníci zprávu uvidí. O následující půlnoci českého času zpráva sama zmizí. Bez koncového data ji musíte vypnout ručně.
+
+Například pro dovolenou od 14. prosince 2026 do 10. ledna 2027 zadejte začátek `2026-12-14`, předstih `5` a konec `2027-01-10`. Zpráva se začne zobrazovat 9. prosince a zmizí 11. ledna v 00:00. Pokud už žádná další zpráva neplatí, zmizí i zvonek. Termín dovolené napište také do textu zprávy. Pro zavřenou provozovnu doplňte zvlášť výjimku otevírací doby.
 
 Zapněte „Zobrazit oznámení na webu“ a uložte změny. Po zveřejnění se aktivní zprávy ukážou nahoře uprostřed stránky. Návštěvník je může zavřít a znovu otevřít zvonkem v záhlaví.
 
-Prázdné datum „od“ nebo „do“ znamená neomezený začátek nebo konec. Bez obou dat platí zapnutá hláška trvale. Budoucí hlášky a výjimky se ukládají do veřejných dat stránky už při zveřejnění, nepoužívejte je pro neveřejné informace. Prohlížeč jejich platnost přepočítává podle pásma `Europe/Prague` při načtení, návratu na stránku a každých 30 sekund, když je stránka viditelná. Není potřeba každodenní nasazení. Bez JavaScriptu zůstávají dostupné rozpisy a zapnuté hlášky s uvedenými daty; aktuální stav se automaticky nefiltruje. Vyhodnocení závisí na správném čase zařízení návštěvníka.
+Budoucí oznámení a výjimky jsou součástí veřejných dat stránky už při zveřejnění. Nepoužívejte je pro neveřejné informace. Prohlížeč přepočítává platnost podle pásma `Europe/Prague` při načtení, návratu na stránku a každých 30 sekund, když je stránka viditelná. Není potřeba každodenní nasazení. Vyhodnocení závisí na správném čase zařízení návštěvníka. Bez JavaScriptu zůstávají dostupné rozpisy a zapnutá oznámení s daty zobrazení bez automatického filtrování.
 
 ## Galerie a obsah
 
@@ -48,7 +52,7 @@ V části „Soukromí a právní informace“ lze upravit české i anglické d
 
 1. Uložte změnu v CMS do větve `main`. Uložení, které vytvoří commit v této větvi, automaticky spustí [workflow Site](https://github.com/Majkey25/skloservis-brod/actions/workflows/site.yml). Změna v jiné větvi se sama nezveřejní.
 2. V GitHub Actions otevřete běh odpovídající uloženému commitu. Úloha **Verify and build** nainstaluje závislosti a ověří formátování, typy, testy a sestavení včetně schémat obsahu a obrázků.
-3. Teprve po úspěchu všech kontrol úloha **Publish preview** zveřejní tentýž sestavený artefakt na [GitHub Pages](https://majkey25.github.io/skloservis-brod/). Po dokončení zkontrolujte českou i anglickou stránku s úpravou; případně ji znovu načtěte.
+3. Po úspěchu kontrol úloha **Publish production** zveřejní ověřenou verzi webu. Zkontrolujte změnu na [české](https://www.skloservis-brod.cz/) i [anglické](https://www.skloservis-brod.cz/en/) stránce. U naplánovaného oznámení zohledněte datum začátku a předstih.
 
 Uložení do repozitáře samo nepotvrzuje zveřejnění. Neplatná data, například neexistující datum, překrývající se výjimky, chybějící povinný překlad nebo neplatná adresa produktu, zastaví kontroly. Při selhání kontrol se nový artefakt nepublikuje a nasazení se nespustí; dostupná zůstává poslední úspěšná verze. V protokolu neúspěšné úlohy zjistěte příčinu, opravte obsah a znovu uložte do `main`. Také chyba formátování, typů nebo sestavení zveřejnění zablokuje.
 

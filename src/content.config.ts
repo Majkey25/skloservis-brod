@@ -232,13 +232,37 @@ export const createSchemas = <T extends z.ZodType>(image: T) => {
       enabled: z.boolean(),
       level: z.enum(['info', 'attention', 'warning']),
       from: optional(date),
+      days_before: optional(z.number().int().nonnegative()),
       to: optional(date),
       title_cs: optional(text.max(60)),
       title_en: optional(text.max(60)),
       text_cs: text,
       text_en: text,
     })
-    .refine((row) => !row.from || !row.to || row.from <= row.to, 'Notice date range is reversed');
+    .refine((row) => !row.from || !row.to || row.from <= row.to, 'Notice date range is reversed')
+    .transform(({ days_before, ...notice }, ctx) => {
+      if (!days_before) return notice;
+      // Resolve the display date once for both the browser and the static date labels.
+      if (!notice.from) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['from'],
+          message: 'Advance notice needs a start date',
+        });
+        return z.NEVER;
+      }
+      const start = new Date(`${notice.from}T00:00:00Z`);
+      start.setUTCDate(start.getUTCDate() - days_before);
+      if (!(start.getUTCFullYear() >= 1)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['days_before'],
+          message: 'Display date must be in year 0001 or later',
+        });
+        return z.NEVER;
+      }
+      return { ...notice, from: start.toISOString().slice(0, 10) };
+    });
   const service = z
     .strictObject({
       slug: z.enum(slugs),

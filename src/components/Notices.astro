@@ -147,15 +147,16 @@ const formatDate = (date: string) =>
     }
 
     private pause = () => {
-      window.clearInterval(this.timer);
+      window.clearTimeout(this.timer);
       this.timer = undefined;
     };
 
     private resume = () => {
       this.pause();
       if (document.visibilityState === 'hidden') return;
+      // Align checks with the wall clock so Prague midnight is always a boundary.
+      this.timer = window.setTimeout(this.resume, 30_000 - (Date.now() % 30_000));
       this.update();
-      this.timer = window.setInterval(() => this.update(), 30_000);
     };
 
     private outside = ({ target }: Event) => {
