@@ -65,6 +65,21 @@ Save the baseline before changing and rebuilding the site. Reports preserve the 
 
 Business content lives in [`src/data`](src/data). The [Pages CMS configuration](.pages.yml) exposes editing forms. See the [Czech editing guide](docs/editace.md) for opening hours, notices and gallery updates. An authorized GitHub account and Pages CMS access are required.
 
+## Which opening hours will visitors see?
+
+For a one-day change, add a dated exception in [hours.yaml](src/data/hours.yaml). Leave the weekly schedule in place. A matching exception also wins on a public holiday.
+
+```mermaid
+flowchart TD
+    Now["Date in Europe/Prague"] --> Match{"Dated exception?"}
+    Match -->|Yes| Special["Use exception slots"]
+    Match -->|No| Closed{"Holiday closure applies?"}
+    Closed -->|Yes| None["No walk-in hours"]
+    Closed -->|No| Week["Use weekday slots"]
+```
+
+[The schedule code](src/lib/schedule.ts) includes both boundary dates of an exception. Within a time slot, the opening minute counts and the closing minute does not. A slot of 08:00 to 12:00 therefore shows closed at noon. A [notice](src/data/banners.yaml) can explain a closure, but changing its text alone leaves the hours unchanged.
+
 ## Publication
 
 The [Site workflow](.github/workflows/site.yml) verifies pull requests and pushes to `main`. Every push to `main`, including a CMS save that creates a commit there, publishes only after all checks pass. An authorized manual run on `main` can also publish by enabling `publish`; its default is checks only.
