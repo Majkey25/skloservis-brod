@@ -32,7 +32,9 @@ const formatDate = (date: string) =>
     <h2>
       <Icon name="clock" reveal /> {cs ? 'Otevírací doba' : 'Opening hours'}
     </h2>
-    <p class="hours-live" data-hours-live role="status" aria-atomic="true" hidden></p>
+    <div data-nosnippet>
+      <p class="hours-live" data-hours-live role="status" aria-atomic="true" hidden></p>
+    </div>
     <table>
       <caption>
         {cs

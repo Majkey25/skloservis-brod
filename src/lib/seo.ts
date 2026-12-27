@@ -507,7 +507,7 @@ const SCHEMA_DAYS = {
 export function localBusiness(
   context: SeoContext,
   settings: Pick<Settings, 'name'>,
-  contact: Pick<Contact, 'address' | 'company_id' | 'facebook_url'>,
+  contact: Pick<Contact, 'address' | 'company_id' | 'facebook_url' | 'map_url'>,
   hours: Hours,
   profiles?: Pick<About, 'reputation' | 'google_reputation'>,
   logo?: string,
@@ -540,6 +540,7 @@ export function localBusiness(
     name: settings.name,
     url: `${context.site}/`,
     identifier: contact.company_id,
+    hasMap: contact.map_url,
     ...(sameAs.length ? { sameAs } : {}),
     ...(logo ? { logo: new URL(logo, context.site).href } : {}),
     address: {
