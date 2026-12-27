@@ -118,6 +118,8 @@ export const createSchemas = <T extends z.ZodType>(image: T) => {
     products_title_en: text,
     products_text_cs: text,
     products_text_en: text,
+    products_seo_description_cs: optional(text),
+    products_seo_description_en: optional(text),
     services_title_cs: text,
     services_title_en: text,
     services_text_cs: text,

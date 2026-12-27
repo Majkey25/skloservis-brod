@@ -149,11 +149,14 @@ const settings = schemas.settings.pick({ name: true, contact_email: true }).pars
   name: 'Test glass workshop',
   contact_email: 'enquiries@example.com',
 });
-const contact = schemas.contact.pick({ phone: true, company_id: true, address: true }).parse({
-  phone: '+420123456789',
-  company_id: '12345678',
-  address: { street: 'Test street 12', city: 'Test city', postal_code: '123 45', country: 'CZ' },
-});
+const contact = schemas.contact
+  .pick({ phone: true, company_id: true, address: true, map_url: true })
+  .parse({
+    phone: '+420123456789',
+    map_url: 'https://www.google.com/maps/search/?api=1&query=Test+street+12',
+    company_id: '12345678',
+    address: { street: 'Test street 12', city: 'Test city', postal_code: '123 45', country: 'CZ' },
+  });
 const hours = schemas.hours.parse({
   weekly: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day) => ({
     day,
@@ -693,6 +696,7 @@ test('schema uses validated CMS facts and excludes installation/assumed hours an
   assert.equal('telephone' in business, false);
   assert.equal('email' in business, false);
   assert.equal(business.identifier, contact.company_id);
+  assert.equal(business.hasMap, contact.map_url);
   assert.deepEqual(business.address, {
     '@type': 'PostalAddress',
     streetAddress: contact.address.street,

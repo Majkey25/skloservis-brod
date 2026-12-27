@@ -41,12 +41,12 @@ const [services, gallery, contact] = await Promise.all([getServices(), getGaller
 const service = services.find((item) => item.slug === page);
 const titles: Partial<Record<PageId, string>> = {
   products: settings[`products_title_${lang}`],
-  services: settings[`services_title_${lang}`],
+  services: `${settings[`services_title_${lang}`]} (${contact.address.city})`,
   gallery: settings[`gallery_title_${lang}`],
-  contact: contact[`title_${lang}`],
+  contact: `${contact[`title_${lang}`]} ${lang === 'cs' ? 'a otevírací doba' : 'and opening hours'} (${contact.address.city})`,
 };
 const descriptions: Partial<Record<PageId, string>> = {
-  products: settings[`products_text_${lang}`],
+  products: settings[`products_seo_description_${lang}`] ?? settings[`products_text_${lang}`],
   services: settings[`services_text_${lang}`],
   gallery: settings[`gallery_text_${lang}`],
   contact: contact[`seo_description_${lang}`],

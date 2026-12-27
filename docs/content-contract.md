@@ -40,7 +40,10 @@ slot and exception lists normalize to `[]`. Booleans are actual booleans.
 - `settings.yaml`: `name`, `contact_email` (email); required bilingual pairs `hero_title`, `hero_text`,
   `products_title`, `products_text`, `services_title`, `services_text`, `process`,
   `gallery_title`, `gallery_text`, `footer_text`, `seo_title`, `seo_description`.
-  `seo_title` and `seo_description` describe the homepage. Other page titles/descriptions
+  `seo_title` and `seo_description` describe the homepage. The optional
+  `products_seo_description_cs/en` fields describe the product overview in search
+  and social previews. A blank field falls back to the product intro in that language.
+  Other page titles/descriptions
   can use their matching editable heading/intro; product and contact descriptions
   have dedicated fields. Optional `web3forms_access_key` is the public UUID of a Web3Forms
   form verified for the intended mailbox. A blank or missing key hides the web form;
