@@ -114,6 +114,14 @@ content:
         label: Úvod nabídky výrobků — anglicky
         type: text
         required: true
+      - name: products_seo_description_cs
+        label: SEO popis nabídky výrobků (česky)
+        description: Pokud pole necháte prázdné, použije se český úvod nabídky výrobků.
+        type: text
+      - name: products_seo_description_en
+        label: SEO popis nabídky výrobků (anglicky)
+        description: Pokud pole necháte prázdné, použije se anglický úvod nabídky výrobků.
+        type: text
       - name: services_title_cs
         label: Nadpis služeb — česky
         type: string

@@ -46,10 +46,7 @@ const titles: Partial<Record<PageId, string>> = {
   contact: `${contact[`title_${lang}`]} ${lang === 'cs' ? 'a otevírací doba' : 'and opening hours'} (${contact.address.city})`,
 };
 const descriptions: Partial<Record<PageId, string>> = {
-  products:
-    lang === 'cs'
-      ? 'Porovnejte skleněné dveře, příčky, zábradlí a sprchové kouty na míru. U každého výrobku najdete možnosti provedení a odkaz na nezávaznou poptávku.'
-      : 'Compare made-to-measure glass doors, partitions, railings and shower enclosures. See the options for each product and request a quote.',
+  products: settings[`products_seo_description_${lang}`] ?? settings[`products_text_${lang}`],
   services: settings[`services_text_${lang}`],
   gallery: settings[`gallery_text_${lang}`],
   contact: contact[`seo_description_${lang}`],

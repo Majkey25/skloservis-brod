@@ -309,6 +309,20 @@ const cmsFields = async (section: string) => {
   return cms.content.find(({ name }) => name === section)?.fields ?? [];
 };
 
+test('CMS product overview descriptions can be cleared independently', async () => {
+  const fields = await cmsFields('settings');
+  const settings = schemas.settings.parse(await read('settings'));
+  for (const key of ['products_seo_description_cs', 'products_seo_description_en'] as const) {
+    const field = fields.find(({ name }) => name === key);
+    assert.equal(field?.type, 'text');
+    assert.notEqual(field?.required, true);
+    for (const value of [undefined, null, '']) {
+      assert.equal(schemas.settings.parse({ ...settings, [key]: value })[key], undefined);
+    }
+    assert.equal(schemas.settings.parse({ ...settings, [key]: 'Overview' })[key], 'Overview');
+  }
+});
+
 test('CMS notice options store valid levels and keep both messages required', async () => {
   const fields = await cmsFields('banners');
   const advance = fields.find(({ name }) => name === 'days_before');
