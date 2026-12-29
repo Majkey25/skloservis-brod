@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@lhci/cli": "0.16.1",
+    "@lhci/cli": "0.18.0",
     "@types/node": "^26.6.12",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
