@@ -26,6 +26,6 @@ jobs:
       actions: write
       checks: read
       statuses: read
-    uses: Majkey25/Project-Guard/.github/workflows/dependency-patch-merge.yml@51e9539ac4e51af8b5405e39712b77fc92ebcc44
+    uses: Majkey25/Project-Guard/.github/workflows/dependency-patch-merge.yml@b44bac5baa4384d19903a23f38b23e5cdd4b5026
     with:
       auto-merge: true
